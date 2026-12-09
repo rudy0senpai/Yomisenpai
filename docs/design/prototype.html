@@ -3,11 +3,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yomisenpai — UI/UX prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* 2. DESIGN TOKENS */
 :root{--void:#100D1B;--mid:#1D1830;--royal:#34254C;--vio:#A78BFA;--sak:#E9A9D0;--gold:#E5C47B;--tx:#EAE5F3;--tx2:#8990AA;
---acc:var(--vio);--glass:.62;--blur:14px;--dim:.55;--serif:'Cormorant Garamond','Noto Serif JP',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--rf:17px;--sw:232px}
+--acc:var(--vio);--glass:.62;--blur:14px;--dim:.55;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',system-ui,sans-serif;--rf:17px;--sw:232px}
 /* 3. GLOBAL STYLES */
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
 body{background:var(--void);color:var(--tx);font:400 14px/1.5 var(--sans)}
@@ -35,7 +35,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 /* 4. NAVIGATION */
 #side{width:var(--sw);flex:none;margin:12px;padding:16px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto;transition:width .3s}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 12px;font:700 22px var(--serif)}
-.brand b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--vio),var(--sak));display:grid;place-items:center;color:#1d1830;font-family:'Noto Serif JP'}
+.brand b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--vio),var(--sak));display:grid;place-items:center;color:#1d1830;font-family:'Cormorant Garamond',Georgia,serif}
 .grp{font-size:11px;color:var(--tx2);padding:12px 10px 4px;letter-spacing:.06em}
 .nav{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:11px;color:var(--tx2);position:relative;text-align:left;width:100%}
 .nav:hover{background:rgba(167,139,250,.1);color:var(--tx)}
@@ -107,7 +107,7 @@ const cov=(b,i,x='')=>`<div class="card" data-go="book" data-id="${i}"><div clas
 const car=(l)=>`<div class="car">${l.map(i=>cov(B[i],i)).join('')}</div>`;
 let S={scr:'home',lib:'All',view:'grid',q:'',st:'All',typ:'All',book:0,col:false,comp:true,mode:'Classic',fs:19,rm:'single',rtl:true,pg:1,voice:0,theme:'Celestial Library',set:'General',tool:'Highlight',play:false,timer:1500,run:false,tasks:[1,0,0],prog:0};
 const NAV=[['EXPLORE',[['home','home','Home'],['disc','discover','Discover']]],['LIBRARY',[['lib','library','All Library','All'],['manga','library','Manga & Comics','Manga & Comics'],['nov','library','Novels & Light Novels','Novels & Light Novels'],['pdf','library','PDF & Documents','PDF & Documents'],['col','collections','Collections']]],['EXPERIENCE',[['mic','narration','Narration Studio'],['room','room','Personal Room'],['stat','stats','Statistics'],['ach','stats','Achievements']]],['SYSTEM',[['pal','appearance','Appearance'],['cog','settings','Settings']]]];
-function side(){$('#side').className='glass'+(S.col?' col':'');$('#side').innerHTML=`<div class="brand"><b>読</b><span>Yomisenpai</span></div>`+NAV.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([i,s,l,f])=>`<button class="nav ${S.scr==s&&(!f||S.lib==f)&&!(l=='Achievements'&&S.scr!='stats')?'on':''}" data-go="${s}" data-f="${f||''}" data-tip="${l}">${ic(i)}<span>${l}</span></button>`).join('')).join('')+`<div style="flex:1"></div><button class="nav" data-act="col" data-tip="Collapse">${ic('menu')}<span>Collapse sidebar</span></button>`}
+function side(){$('#side').className='glass'+(S.col?' col':'');$('#side').innerHTML=`<div class="brand"><b>Y</b><span>Yomisenpai</span></div>`+NAV.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([i,s,l,f])=>`<button class="nav ${S.scr==s&&(!f||S.lib==f)&&!(l=='Achievements'&&S.scr!='stats')?'on':''}" data-go="${s}" data-f="${f||''}" data-tip="${l}">${ic(i)}<span>${l}</span></button>`).join('')).join('')+`<div style="flex:1"></div><button class="nav" data-act="col" data-tip="Collapse">${ic('menu')}<span>Collapse sidebar</span></button>`}
 const head=(t,sub,r='')=>`<div class="top"><div><h1>${t}</h1><div class="mut">${sub}</div></div><div class="row">${r}</div></div>`;
 const tgl=(k,on)=>`<button class="tog ${on?'on':''}" data-tg="${k}" aria-label="${k}"></button>`;
 /* screens */
@@ -154,7 +154,7 @@ const IMM=['home','novel'];
 function go(s){S.scr=s;if(s!='novel')S.mode=S.mode;render()}
 function render(){side();const v=$('#main');v.innerHTML=V[S.scr]();$('#veil').style.setProperty('opacity',S.scr=='home'?.12:getComputedStyle(document.documentElement).getPropertyValue('--dim')||.55);if(S.scr=='library')lres();v.scrollTop=0}
 function modal(t,b){$('#layer').innerHTML=`<div class="modal" data-x="1"><div class="glass"><h2>${t}</h2><p class="mut" style="margin:10px 0 18px">${b||'This dialog previews how the action would look. Nothing is saved in the prototype.'}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-x="1">Cancel</button><button class="btn pri" data-x="1">Confirm</button></div></div></div>`}
-function welcome(){$('#layer').innerHTML=`<div class="welcome"><div class="glass box"><div class="brand" style="justify-content:center"><b>読</b>Yomisenpai</div><h1>Step into your library</h1><p class="mut" style="margin:12px 0 18px">Manga, novels and documents, shelved under a sky of stars. Pick a mood and decide whether you want company.</p><div class="row wrap" style="justify-content:center;margin-bottom:14px">${['Celestial','Sakura','Crimson'].map((t,i)=>`<span class="chip ${i==0?'on':''}">${t}</span>`).join('')}<span class="chip">Companion: optional</span></div><div class="row" style="justify-content:center"><button class="btn pri" data-x="1">Enter the library</button><button class="btn" data-x="1">Skip</button></div></div></div>`}
+function welcome(){$('#layer').innerHTML=`<div class="welcome"><div class="glass box"><div class="brand" style="justify-content:center"><b>Y</b>Yomisenpai</div><h1>Step into your library</h1><p class="mut" style="margin:12px 0 18px">Manga, novels and documents, shelved under a sky of stars. Pick a mood and decide whether you want company.</p><div class="row wrap" style="justify-content:center;margin-bottom:14px">${['Celestial','Sakura','Crimson'].map((t,i)=>`<span class="chip ${i==0?'on':''}">${t}</span>`).join('')}<span class="chip">Companion: optional</span></div><div class="row" style="justify-content:center"><button class="btn pri" data-x="1">Enter the library</button><button class="btn" data-x="1">Skip</button></div></div></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go],[data-x],[data-pg],.vc,.tcard,.seg,input[type=checkbox],.card');if(!t)return;const d=t.dataset;
 if(d.x!==undefined){if(e.target.closest('.modal')&&!e.target.closest('button')&&e.target.closest('.glass'))return;$('#layer').innerHTML='';return}
 if(d.go){if(d.id!==undefined)S.book=+d.id;if(d.f)S.lib=d.f;else if(d.go=='library'&&!d.f&&t.classList.contains('nav'))S.lib='All';if(t.textContent.includes('Achievements'))S.scr='stats';return go(d.go)}
