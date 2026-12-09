@@ -24,7 +24,7 @@ from PIL import Image
 ROOT_DIR = Path(__file__).resolve().parents[1]
 ENTRYPOINT = ROOT_DIR / "src" / "mangacrisp_app" / "main.py"
 APP_ID = "com.jydie5.mangacrisp"
-APP_ICON_SOURCE = ROOT_DIR / "assets" / "mangacrisp-app-icon.png"
+APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 PACKAGING_DIR = ROOT_DIR / "packaging" / "linux"
 BUILD_DIR = ROOT_DIR / "build" / "linux"
 VENDOR_DIR = ROOT_DIR / "build" / "vendor"
@@ -32,7 +32,7 @@ LICENSES_DIR = BUILD_DIR / "licenses"
 DIST_DIR = ROOT_DIR / "dist"
 DIST_APP = DIST_DIR / "MangaCrisp"
 DIST_EXECUTABLE = DIST_APP / "MangaCrisp"
-ICON_SIZES = (256, 512)
+ICON_SIZES = (16, 24, 32, 48, 64, 128, 256, 512, 1024)
 RUNTIME_DISTRIBUTIONS = (
     "PyInstaller",
     "setuptools",
@@ -271,6 +271,16 @@ def main() -> None:
         "mangacrisp_app.bookshelf",
         "--collect-data",
         "mangacrisp_app",
+        "--collect-all",
+        "PySide6.QtMultimedia",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/branding'}:assets/branding",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/fonts'}:assets/fonts",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/audio'}:assets/audio",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/textures'}:assets/textures",
         "--hidden-import",
         "mangacrisp_app.library",
         "--hidden-import",

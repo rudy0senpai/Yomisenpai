@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 ENTRYPOINT = ROOT_DIR / "src" / "mangacrisp_app" / "main.py"
-APP_ICON_SOURCE = ROOT_DIR / "assets" / "mangacrisp-app-icon.png"
+APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 BUILD_DIR = ROOT_DIR / "build" / "windows"
 APP_ICON = BUILD_DIR / "MangaCrisp.ico"
 LICENSES_DIR = BUILD_DIR / "licenses"
@@ -306,6 +306,16 @@ def main() -> None:
         "mangacrisp_app.bookshelf",
         "--collect-data",
         "mangacrisp_app",
+        "--collect-all",
+        "PySide6.QtMultimedia",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/branding'};assets/branding",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/fonts'};assets/fonts",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/audio'};assets/audio",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/textures'};assets/textures",
         "--hidden-import",
         "mangacrisp_app.library",
         "--hidden-import",

@@ -25,6 +25,7 @@ from mangacrisp_app.branding import (
 )
 from mangacrisp_app.correction_cache import DEFAULT_UPSCALE_DIR, CorrectionDiskCache
 from mangacrisp_app.correction_queue import CorrectionQueue
+from mangacrisp_app import resources
 from mangacrisp_app.cursor_autohide import (
     CURSOR_AUTO_HIDE_DELAY_MS,
     CursorAutoHideState,
@@ -3563,6 +3564,8 @@ def main() -> None:
     initialize_language(DEFAULT_QUALITY_SETTINGS_PATH)
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    resources.apply_typography(app)
+    app.setWindowIcon(resources.app_icon())
     # Wayland compositors and XDG portals identify the app by its .desktop ID.
     app.setDesktopFileName(APP_BUNDLE_IDENTIFIER)
     if should_open_bookshelf(args):

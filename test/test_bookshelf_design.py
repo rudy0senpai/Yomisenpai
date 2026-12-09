@@ -32,7 +32,11 @@ def test_bookshelf_style_is_scoped_and_does_not_restyle_reader_siblings(
     try:
         assert window.styleSheet() == ""
         assert window.bookshelf_page.objectName() == "bookshelfRoot"
-        assert window.bookshelf_page.styleSheet() == BOOKSHELF_STYLE_SHEET
+        stylesheet = window.bookshelf_page.styleSheet()
+        assert stylesheet.startswith(BOOKSHELF_STYLE_SHEET)
+        assert "QWidget#bookshelfRoot { background-color:" in stylesheet
+        assert "QLabel#headerTitle" in stylesheet
+        assert "Cormorant Garamond" in stylesheet
         assert "QWidget#bookshelfRoot" in BOOKSHELF_STYLE_SHEET
         assert "QMainWindow" not in BOOKSHELF_STYLE_SHEET
         assert "QWidget {" not in BOOKSHELF_STYLE_SHEET

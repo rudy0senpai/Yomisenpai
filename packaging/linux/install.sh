@@ -28,7 +28,7 @@ fi
 mkdir -p "$BIN_DIR" "$APPLICATIONS_DIR"
 ln -sf "$INSTALL_DIR/MangaCrisp" "$BIN_DIR/mangacrisp"
 
-for size in 256 512; do
+for size in 16 24 32 48 64 128 256 512 1024; do
     mkdir -p "$ICONS_DIR/${size}x${size}/apps"
     cp "$INSTALL_DIR/share/icons/${size}x${size}/$APP_ID.png" "$ICONS_DIR/${size}x${size}/apps/$APP_ID.png"
 done

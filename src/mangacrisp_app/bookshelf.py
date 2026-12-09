@@ -7,7 +7,10 @@ import sys
 import threading
 from pathlib import Path
 
+from mangacrisp_app import resources
 from mangacrisp_app.archive_utils import is_image, natural_sort_key
+from mangacrisp_app.about_dialog import AboutDialog
+from mangacrisp_app.ambience_manager import AmbienceManager
 from mangacrisp_app.branding import APP_NAME
 from mangacrisp_app.capture_window import CaptureWindow
 from mangacrisp_app.correction_cache import remove_enhancement_cache_for_sources
@@ -33,7 +36,12 @@ from mangacrisp_app.page_provider import (
     PdfPageList,
     open_pages_for_viewer,
 )
+from mangacrisp_app.preferences import load_preferences
 from mangacrisp_app.platform import open_directory
+from mangacrisp_app.reader_widgets import READER_STYLE_SHEET
+from mangacrisp_app.settings_dialog import SettingsDialog
+from mangacrisp_app.sound_manager import SoundManager
+from mangacrisp_app.texture_manager import TextureManager
 from mangacrisp_app.viewer import (
     DEFAULT_FORWARD_PREFETCH_COUNT,
     DEFAULT_PREVIOUS_PREFETCH_COUNT,
@@ -56,6 +64,7 @@ if PYSIDE_IMPORT_ERROR is None:
     )
     from PySide6.QtGui import QAction, QIcon
     from PySide6.QtWidgets import (
+        QAbstractButton,
         QApplication,
         QComboBox,
         QFileDialog,
@@ -74,13 +83,32 @@ if PYSIDE_IMPORT_ERROR is None:
         QWidget,
     )
 else:
-    QEvent = QItemSelectionModel = QTimer = QObject = QSize = Qt = Signal = QAction = QIcon = QApplication = QFileDialog = QComboBox = QHBoxLayout = QLabel = QListWidget = QListWidgetItem = QLineEdit = QMessageBox = QMenu = QPushButton = QStackedWidget = QToolButton = QVBoxLayout = QWidget = None
+    QEvent = QItemSelectionModel = QTimer = QObject = QSize = Qt = Signal = QAction = QIcon = QApplication = QFileDialog = QComboBox = QHBoxLayout = QLabel = QLineEdit = QMessageBox = QMenu = QPushButton = QStackedWidget = QToolButton = QVBoxLayout = QWidget = None
+    QAbstractButton = None
     QMainWindow = object
 
 
 class BookshelfSignals(QObject):
     register_progress = Signal(object, object)
     register_done = Signal(object, object)
+
+
+class _SoundEventFilter(QObject):
+    def __init__(self, manager: SoundManager) -> None:
+        super().__init__()
+        self.manager = manager
+
+    def eventFilter(self, obj, event) -> bool:
+        if QApplication.activeModalWidget() is not None:
+            return False
+        if event.type() == QEvent.Type.MouseButtonRelease and isinstance(obj, QAbstractButton):
+            if obj.isCheckable():
+                self.manager.play_toggle()
+            else:
+                self.manager.play_click()
+        elif event.type() == QEvent.Type.Enter and isinstance(obj, QAbstractButton):
+            self.manager.play_hover()
+        return False
 
 
 READING_STATUS_LABELS = {
@@ -536,6 +564,11 @@ class BookshelfWindow(QMainWindow):
     def __init__(self, library: LibraryService | None = None) -> None:
         super().__init__()
         self.library = library or LibraryService.open()
+        self.preferences = load_preferences(self.library.paths.settings_path)
+        self.sound_manager = SoundManager(self.preferences)
+        self.ambience_manager = AmbienceManager(self.preferences)
+        self.texture_manager = TextureManager(self.preferences)
+        self._sound_filter = _SoundEventFilter(self.sound_manager)
         self.active_reader: SpreadWindow | None = None
         self.active_capture: CaptureWindow | None = None
         self.capture_windows_hidden = False
@@ -559,7 +592,9 @@ class BookshelfWindow(QMainWindow):
         self.signals.register_done.connect(self.on_register_done)
         app = QApplication.instance()
         if app is not None:
+            app.installEventFilter(self._sound_filter)
             app.applicationStateChanged.connect(self._on_application_state_changed)
+        self.setWindowIcon(resources.app_icon())
         self.setWindowTitle(f"{APP_NAME} Bookshelf")
         self.setMinimumSize(900, 620)
         self.resize(1180, 760)
@@ -569,7 +604,6 @@ class BookshelfWindow(QMainWindow):
         root = QWidget(self.stack)
         root.setObjectName("bookshelfRoot")
         root.setAttribute(Qt.WA_StyledBackground, True)
-        root.setStyleSheet(BOOKSHELF_STYLE_SHEET)
         self.bookshelf_page = root
         layout = QVBoxLayout(root)
         layout.setContentsMargins(24, 22, 24, 18)
@@ -593,6 +627,10 @@ class BookshelfWindow(QMainWindow):
         header_subtitle.setWordWrap(True)
         header_block_layout.addWidget(header_subtitle)
         header_row.addWidget(header_block, 1)
+        self.header = header
+        self.texture_manager.apply_bookshelf_theme(
+            root, header, self.preferences, BOOKSHELF_STYLE_SHEET
+        )
 
         self.quality_demo_button = QPushButton(tr("画質比較デモ"), root)
         self.quality_demo_button.setObjectName("secondaryButton")
@@ -626,6 +664,13 @@ class BookshelfWindow(QMainWindow):
         more_button.setToolTip(tr("その他の操作"))
         more_button.setPopupMode(QToolButton.InstantPopup)
         more_menu = QMenu(more_button)
+        settings_action = QAction("Settings", more_menu)
+        settings_action.triggered.connect(self.open_settings)
+        more_menu.addAction(settings_action)
+        about_action = QAction("About", more_menu)
+        about_action.triggered.connect(self.show_about)
+        more_menu.addAction(about_action)
+        more_menu.addSeparator()
         copy_diagnostics_action = QAction(tr("診断情報をコピー"), more_menu)
         copy_diagnostics_action.triggered.connect(self.copy_diagnostics)
         more_menu.addAction(copy_diagnostics_action)
@@ -1310,6 +1355,7 @@ class BookshelfWindow(QMainWindow):
         self.update_action_states()
         self.register_done_count += 1
         if error is not None:
+            self.sound_manager.play_error()
             self.status_label.setText(tr("登録失敗: {error}", error=error))
             self.start_next_register()
             return
@@ -1326,6 +1372,7 @@ class BookshelfWindow(QMainWindow):
             self.status_label.setText(tr("登録しました: {label}", label=label))
             self.register_total = 0
             self.register_done_count = 0
+            self.sound_manager.play_import()
 
     def set_register_buttons_enabled(self, enabled: bool) -> None:
         self.add_file_button.setEnabled(enabled)
@@ -1518,6 +1565,8 @@ class BookshelfWindow(QMainWindow):
         except Exception as exc:  # noqa: BLE001 - reader startup must fail recoverably.
             self.status_label.setText(tr("画質比較デモを開けません: {error}", error=exc))
             return
+        window.setWindowIcon(resources.app_icon())
+        self.texture_manager.apply_reader_theme(window, self.preferences, READER_STYLE_SHEET)
 
         hint = QLabel(tr("画質比較デモ: ←/→でページ送り、Oで原画比較。"), window.statusBar())
         hint.setObjectName("qualityDemoHint")
@@ -1582,6 +1631,8 @@ class BookshelfWindow(QMainWindow):
             initial_page_layout=initial_page_layout,
             initial_quality_preset=initial_quality_preset,
         )
+        window.setWindowIcon(resources.app_icon())
+        self.texture_manager.apply_reader_theme(window, self.preferences, READER_STYLE_SHEET)
         self._show_reader(window, book.title, fullscreen=fullscreen)
 
     def open_next_book_from_window(self, current_book_id: str, window: SpreadWindow) -> None:
@@ -1640,9 +1691,38 @@ class BookshelfWindow(QMainWindow):
             return None
         return self.library.bookmarks.update(book_id, bookmark_id, label, note)
 
+    def open_settings(self) -> None:
+        dialog = SettingsDialog(
+            self.preferences,
+            self.library.paths.settings_path,
+            self,
+            on_applied=self._apply_preferences,
+        )
+        dialog.exec()
+
+    def _apply_preferences(self, preferences) -> None:
+        self.preferences = preferences
+        self.sound_manager.configure(preferences)
+        self.ambience_manager.configure(preferences)
+        self.texture_manager.configure(preferences)
+        self.texture_manager.apply_bookshelf_theme(
+            self.bookshelf_page,
+            self.header,
+            preferences,
+            BOOKSHELF_STYLE_SHEET,
+        )
+
+    def show_about(self) -> None:
+        AboutDialog(self).exec()
+
     def closeEvent(self, event) -> None:
         if self.active_reader is not None:
             self.close_active_reader(return_to_bookshelf=False)
+        self.ambience_manager.stop()
+        self.sound_manager.stop_all()
+        app = QApplication.instance()
+        if app is not None and self._sound_filter is not None:
+            app.removeEventFilter(self._sound_filter)
         self.library.close()
         super().closeEvent(event)
 

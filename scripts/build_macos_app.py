@@ -14,7 +14,7 @@ from fetch_realcugan import ensure_realcugan, fetch_license_files, write_provena
 ROOT_DIR = Path(__file__).resolve().parents[1]
 ENTRYPOINT = ROOT_DIR / "src" / "mangacrisp_app" / "main.py"
 DIST_APP = ROOT_DIR / "dist" / "MangaCrisp.app"
-APP_ICON_SOURCE = ROOT_DIR / "assets" / "mangacrisp-app-icon.png"
+APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 APP_ICON = ROOT_DIR / "build" / "MangaCrisp.icns"
 BUNDLE_IDENTIFIER = "com.jydie5.mangacrisp"
 ADHOC_DESIGNATED_REQUIREMENT = f'=designated => identifier "{BUNDLE_IDENTIFIER}"'
@@ -220,6 +220,16 @@ def main() -> None:
         "mangacrisp_app.bookshelf",
         "--collect-data",
         "mangacrisp_app",
+        "--collect-all",
+        "PySide6.QtMultimedia",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/branding'}:assets/branding",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/fonts'}:assets/fonts",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/audio'}:assets/audio",
+        "--add-data",
+        f"{ROOT_DIR / 'assets/textures'}:assets/textures",
         "--hidden-import",
         "mangacrisp_app.library",
         "--hidden-import",
