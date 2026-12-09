@@ -171,8 +171,15 @@ def ensure_zig(destination: Path = VENDOR_DIR) -> Path:
     return zig_root
 
 
+def git_command(*arguments: str) -> list[str]:
+    # The build environment may have an unrelated "git" shim earlier on PATH.
+    # Prefer the standard Git installation when it is available.
+    exe = os.environ.get("GIT_EXE", r"C:\Program Files\Git\cmd\git.exe")
+    return [exe, *arguments]
+
+
 def git_output(source_dir: Path, *arguments: str) -> str:
-    return command_output(["git", "-C", str(source_dir), *arguments])
+    return command_output(git_command("-C", str(source_dir), *arguments))
 
 
 def ensure_source(source_dir: Path = SOURCE_DIR) -> Path:
@@ -183,11 +190,11 @@ def ensure_source(source_dir: Path = SOURCE_DIR) -> Path:
             )
         source_dir.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["git", "clone", "--no-checkout", SOURCE_REPOSITORY, str(source_dir)],
+            git_command("clone", "--no-checkout", SOURCE_REPOSITORY, str(source_dir)),
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(source_dir), "checkout", "--detach", SOURCE_COMMIT],
+            git_command("-C", str(source_dir), "checkout", "--detach", SOURCE_COMMIT),
             check=True,
         )
     if git_output(source_dir, "rev-parse", "HEAD") != SOURCE_COMMIT:
@@ -195,9 +202,10 @@ def ensure_source(source_dir: Path = SOURCE_DIR) -> Path:
             f"Real-CUGAN source is not at the pinned commit: {source_dir}"
         )
     subprocess.run(
-        ["git", "-C", str(source_dir), "submodule", "update", "--init", "--recursive"],
+        git_command("-C", str(source_dir), "submodule", "update", "--init", "--recursive"),
         check=True,
     )
+
     for relative, expected in SUBMODULE_COMMITS.items():
         actual = git_output(source_dir / relative, "rev-parse", "HEAD")
         if actual != expected:
