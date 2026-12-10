@@ -153,3 +153,15 @@ The full Kenney packs, the Paper 003 PBR archive, the wood diffuse map, and the 
 | `assets/audio/ambience/source/fire.wav` | `assets/_sources/ambience/source/fire.wav` | https://opengameart.org/content/fireplace-sound-loop | CC0 1.0 Universal | 2026-12-09 | `85ca0cc60d0c037fff8b185e31ad1fcdbda6ce45eee17c3ee1318d1b8f59e330` | PagDev CC0 fireplace source used for the curated crimson-fireplace loop. |
 
 The owner-supplied icon is recorded as owner-provided artwork. Hermes is not recorded as its creator. Generated icon variants are derived from the owner master and are not new artwork.
+
+## 8. C2 license re-check (2026-12-10)
+
+The following derived assets were removed from the build because their source pages do not literally say CC0 1.0 / Public Domain. Their source archives remain in `assets/_sources/` for provenance only; they are not shipped or packaged.
+
+| File | Source page URL | Exact page wording | Decision |
+| --- | --- | --- | --- |
+| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Removed from build |
+| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Removed from build |
+| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Removed from build |
+
+`assets/audio/ambience/celestial-wind.ogg` (Écrivain) was retained because its page has "License(s): CC0" and the comment "Sounds great, loops well, is public domain = perfect for my game !".

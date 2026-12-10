@@ -3,7 +3,7 @@
 **Project:** Yomisenpai  
 **Date:** 2026-12-10  
 **Scope:** Every curated shipped sound, ambient loop, texture, and font in `assets/`, plus the shipped font metadata files and the existing dist inventory. License copies are saved under `docs/audit/licenses/`.  
-**Status:** Complete for the curated build inputs. The existing dist is stale relative to A1 and still contains the rejected full packs and source files; A3 rebuilds it.
+**Status:** Complete for the curated build inputs. The existing dist is stale relative to A1 and still contains the rejected full packs and source files; A3 rebuilds it. C2 re-check on 2026-12-10 removed `crimson-fireplace.ogg`, `paper_subtle.png`, and `wood_subtle.png` from the build because their source pages do not literally say CC0 1.0 / Public Domain; `celestial-wind.ogg` remains because its page has public-domain wording.
 
 ## 1. Method and license copies
 
@@ -107,7 +107,16 @@ No other asset candidates were considered. The two untracked markdown suggestion
 
 ## 7. Verification summary
 
-- Curated build inputs: 8 interface sounds, 2 ambient loops, 2 textures, and 3 fonts = 15 assets. All are covered by full CC0 1.0 or OFL 1.1 license copies.
+- Curated build inputs: 8 interface sounds, 1 ambient loop, 0 textures, and 3 fonts = 12 assets. All are covered by full CC0 1.0 or OFL 1.1 license copies.
 - Flags: 4 pages do not print the "CC0 1.0 Universal" or "Public Domain" wording: Kenney ("CC0 License"), Fireplace ("CC0" / "It's cc0"), Paper 003 ("Creative Commons CC0 license"), and Wood Table 001 ("CC0"). The wind page has a public-domain comment and "CC0"; its version string is not printed, but its public-domain wording satisfies the criterion. The fonts are literal OFL Version 1.1.
-- No curated asset was removed: each flagged item is backed by a full CC0 1.0 license copy, and each font by an OFL 1.1 copy. The existing dist still contains the rejected full packs and source files; A3 rebuilds it after A1. No blocker.
+- C2 removed Fireplace, Paper 003, and Wood Table 001 from the build because their pages do not literally say CC0 1.0 / Public Domain. The wind loop remains. The removed derived files are no longer packaged; their source archives remain in `assets/_sources/` for provenance only.
 - No other asset candidates were considered. The two untracked markdown suggestion notes are not assets and were not added.
+
+## 8. C2 license re-check (2026-12-10)
+
+| File | Source page URL | Exact page wording | Decision |
+| --- | --- | --- | --- |
+| `assets/audio/ambience/celestial-wind.ogg` (Écrivain) | https://opengameart.org/content/icy-heights | `License(s): CC0`; comments include "Sounds great, loops well, is public domain = perfect for my game !" and "Nice, thanks for putting it under CC0!" | Keep: public-domain wording present. |
+| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Remove from build: no "CC0 1.0" or "Public Domain" wording. |
+| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Remove from build: no "CC0 1.0" or "Public Domain" wording. |
+| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Remove from build: no "CC0 1.0" or "Public Domain" wording. |

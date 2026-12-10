@@ -57,7 +57,7 @@ locations, and capture permissions are in
 MangaCrisp is built by one independent developer and stays free and
 MIT-licensed. Porting to Linux meant new capture code, new packaging, and
 testing on real hardware. If MangaCrisp makes your books look better,
-**[please support it on Buy Me a Coffee](https://buymeacoffee.com/jydie5)**.
+**please support it on Buy Me a Coffee**.
 Support pays for GPU test hardware (AMD and Intel for Linux next), build
 services, and development time. It never unlocks features.
 
@@ -115,7 +115,7 @@ list can grow.
 MangaCrisp は個人の開発者が作っている、無料・MIT ライセンスのソフトウェアです。
 Linux 版のために、キャプチャ処理とパッケージを新しく作り、実機で検証しました。
 読書体験が良くなったと感じたら、
-**[Buy Me a Coffee で支援していただけるとうれしいです](https://buymeacoffee.com/jydie5)**。
+**Buy Me a Coffee で支援していただけるとうれしいです**。
 支援は GPU の検証機材（次は Linux 用の AMD／Intel）、ビルドサービス、開発時間に
 使います。支援によって機能が制限・解放されることはありません。
 

@@ -165,8 +165,9 @@ def test_texture_manager_is_optional_and_theme_mapped() -> None:
     preferences["textures"]["enabled"] = True
     preferences["theme"] = "Celestial Library"
     manager.configure(preferences)
-    assert manager.texture_name() == "paper"
-    assert manager.root_rule(preferences) is not None
+    # C2 removed the paper texture; no built-in theme maps a texture.
+    assert manager.texture_name() is None
+    assert manager.root_rule(preferences) is None
 
     preferences["theme"] = "Sakura Dreams"
     manager.configure(preferences)
@@ -175,7 +176,7 @@ def test_texture_manager_is_optional_and_theme_mapped() -> None:
 
     preferences["theme"] = "Crimson Archive"
     manager.configure(preferences)
-    assert manager.texture_name() == "wood"
+    assert manager.texture_name() is None
 
 
 def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
@@ -214,7 +215,7 @@ def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
     assert saved["textures"]["enabled"] is True
     assert saved["motion"]["reduce_motion"] is True
     assert window.preferences["theme"] == "Crimson Archive"
-    assert window.texture_manager.texture_name() == "wood"
+    assert window.texture_manager.texture_name() is None
     assert "#C97B6A" in window.header.styleSheet()
 
 
@@ -237,7 +238,7 @@ def test_bookshelf_icon_and_default_theme(qapp, bookshelf) -> None:
     preferences["textures"]["enabled"] = True
     window._apply_preferences(preferences)
     assert window.preferences["theme"] == "Crimson Archive"
-    assert window.texture_manager.texture_name() == "wood"
+    assert window.texture_manager.texture_name() is None
     assert "#C97B6A" in window.header.styleSheet()
 
 

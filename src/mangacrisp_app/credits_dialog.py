@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from mangacrisp_app.branding import PROJECT_URL, SUPPORT_URL
+from mangacrisp_app.branding import PROJECT_URL
 
 
 UPSTREAM_CREDITS = (
@@ -190,7 +190,7 @@ class CreditsDialog(QDialog):
             buttons_layout.addWidget(button)
         layout.addLayout(buttons_layout)
 
-        links = QLabel(f"Project: {PROJECT_URL}\nSupport: {SUPPORT_URL}", self)
+        links = QLabel(f"Project: {PROJECT_URL}", self)
         links.setWordWrap(True)
         layout.addWidget(links)
 

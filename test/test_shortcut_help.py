@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from mangacrisp_app.branding import PROJECT_URL, SUPPORT_URL
+from mangacrisp_app.branding import PROJECT_URL
 from mangacrisp_app.i18n import set_language
 from mangacrisp_app.shortcut_help import ShortcutHelpDialog
 from mangacrisp_app.viewer import show_help_dialog, viewer_shortcuts_text
@@ -166,7 +166,7 @@ class ShortcutHelpDialogTests(unittest.TestCase):
 
         markup = "\n".join(visible_markup)
         self.assertNotIn(PROJECT_URL, markup)
-        self.assertNotIn(SUPPORT_URL, markup)
+        self.assertNotIn("https://buymeacoffee.com/jydie5", markup)
         self.assertIn("Support: TODO: owner decision", markup)
         self.assertTrue(
             self.dialog.close_button.accessibleName() or self.dialog.close_button.text()

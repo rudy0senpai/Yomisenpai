@@ -50,7 +50,7 @@ compositors are not validated. This is an unsigned preview, not a stable release
 ## Support MangaCrisp
 
 MangaCrisp is free, MIT-licensed software made by an independent developer.
-If it helps your reading, **[support continued development on Buy Me a Coffee](https://buymeacoffee.com/jydie5)**.
+If it helps your reading, **support continued development on Buy Me a Coffee**.
 Support helps fund AMD / Intel test hardware, builds, and development.
 Stars, shares, reproducible bug reports and GPU/distribution reports also help.
 
@@ -97,5 +97,5 @@ AMD / Intel実GPU、実デスクトップのX11、他ディストリビューシ
 未署名のpreviewとして扱い、正式版の合格とはしません。
 
 MangaCrispは個人開発の無料・MITライセンスのソフトウェアです。役に立ったら
-**[Buy Me a Coffeeで継続開発を支援していただけるとうれしいです](https://buymeacoffee.com/jydie5)**。
+**Buy Me a Coffeeで継続開発を支援していただけるとうれしいです**。
 支援はAMD / Intel検証機材、ビルド、開発に使います。スター、共有、不具合やGPU動作報告も助かります。

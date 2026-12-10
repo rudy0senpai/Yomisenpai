@@ -24,7 +24,7 @@ settings are kept. Verify the download with `SHA256SUMS.txt`.
 ## Support MangaCrisp
 
 MangaCrisp is free, MIT-licensed, and made by one independent developer. If it
-makes your reading better, **[please support it on Buy Me a Coffee](https://buymeacoffee.com/jydie5)**.
+makes your reading better, **please support it on Buy Me a Coffee**.
 Support pays for AMD/Intel test hardware for Linux, build services, and
 development time. Stars, shares, and GPU/distribution reports help too.
 
@@ -45,5 +45,5 @@ Linux で RAR／CBR の本を取り込めなかった問題を修正しました
 ライブラリと設定はそのまま残ります。
 
 MangaCrisp は個人開発の無料・MIT ライセンスのソフトウェアです。役に立ったら
-**[Buy Me a Coffee で支援していただけるとうれしいです](https://buymeacoffee.com/jydie5)**。
+**Buy Me a Coffee で支援していただけるとうれしいです**。
 支援は Linux 用の AMD／Intel 検証機材、ビルドサービス、開発時間に使います。

@@ -40,7 +40,7 @@ SOUND_CATEGORIES = (
 THEME_PROFILES: dict[str, dict[str, str | None]] = {
     "Celestial Library": {
         "ambience": "celestial-wind.ogg",
-        "texture": "paper",
+        "texture": None,
         "accent": "#A78BFA",
         "background": "#100D1B",
     },
@@ -51,8 +51,8 @@ THEME_PROFILES: dict[str, dict[str, str | None]] = {
         "background": "#171020",
     },
     "Crimson Archive": {
-        "ambience": "crimson-fireplace.ogg",
-        "texture": "wood",
+        "ambience": None,
+        "texture": None,
         "accent": "#C97B6A",
         "background": "#1B1114",
     },
@@ -64,13 +64,13 @@ THEME_PROFILES: dict[str, dict[str, str | None]] = {
     },
     "Traditional": {
         "ambience": None,
-        "texture": "wood",
+        "texture": None,
         "accent": "#C9A96A",
         "background": "#17130E",
     },
     "Midnight": {
         "ambience": "celestial-wind.ogg",
-        "texture": "paper",
+        "texture": None,
         "accent": "#7C8DBF",
         "background": "#0B0E18",
     },

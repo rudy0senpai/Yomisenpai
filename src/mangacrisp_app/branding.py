@@ -6,7 +6,6 @@ from mangacrisp_app.platform import application_directories
 APP_NAME = "Yomisenpai"
 APP_BUNDLE_IDENTIFIER = "io.github.rudy0senpai.yomisenpai"
 PROJECT_URL = "https://github.com/jydie5/MangaCrisp"
-SUPPORT_URL = "https://buymeacoffee.com/jydie5"
 
 _DIRECTORIES = application_directories(APP_NAME, "RAIV")
 APP_SUPPORT_DIR = _DIRECTORIES.app_support_dir

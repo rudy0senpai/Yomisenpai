@@ -53,7 +53,7 @@ Apple notarization. It supports Apple Silicon only.
 ## Support MangaCrisp
 
 MangaCrisp is free, MIT-licensed, and made by one independent developer. If it
-makes your reading better, **[please support it on Buy Me a Coffee](https://buymeacoffee.com/jydie5)**.
+makes your reading better, **please support it on Buy Me a Coffee**.
 Support helps pay for code signing, GPU validation hardware, build services,
 and development time. Stars, shares, and bug reports help too.
 
@@ -104,4 +104,4 @@ macOS版を、[Linux版 Preview 0.7.1b0.2](https://github.com/jydie5/MangaCrisp/
 未実施です。Apple Silicon専用です。
 
 MangaCrisp は個人開発の無料・MIT ライセンスのソフトウェアです。役に立ったら
-**[Buy Me a Coffee で支援していただけるとうれしいです](https://buymeacoffee.com/jydie5)**。
+**Buy Me a Coffee で支援していただけるとうれしいです**。

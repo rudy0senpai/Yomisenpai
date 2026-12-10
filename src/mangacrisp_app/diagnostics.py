@@ -6,9 +6,11 @@ import importlib
 import importlib.metadata
 import platform
 import plistlib
+import re
 import sys
 from pathlib import Path
 
+from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME
 from mangacrisp_app.engine_utils import realcugan_executable
 
 
@@ -80,6 +82,8 @@ def diagnostics_text(*, book_count: int, cache_dir: Path) -> str:
             engine_hash = "unreadable"
     lines = [
         "Yomisenpai diagnostics",
+        f"app_name: {APP_NAME}",
+        f"app_identifier: {APP_BUNDLE_IDENTIFIER}",
         f"app_version: {app_version()}",
         f"os: {platform.system()} {platform.release()}",
         f"machine: {platform.machine()}",

@@ -44,7 +44,7 @@ See the [capture procedure and image provenance](docs/images/README.md).
 ## Help keep MangaCrisp moving
 
 MangaCrisp is independent, free MIT-licensed software. If it is useful to you,
-**[support continued development on Buy Me a Coffee](https://buymeacoffee.com/jydie5)**.
+**support continued development on Buy Me a Coffee**.
 Support helps pay for code signing, Windows/macOS/Linux GPU validation, build
 services, and development AI/API usage. It never unlocks features or changes
 the license.

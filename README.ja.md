@@ -38,7 +38,7 @@ MangaCrispは、macOS／Windows／Linux向けの無料・オープンソース�
 ## MangaCrispの開発継続を支援する
 
 MangaCrispは個人で開発している、MIT Licenseの無料ソフトウェアです。役立った場合は、
-**[Buy Me a Coffeeで今後の開発を任意で支援](https://buymeacoffee.com/jydie5)**
+**Buy Me a Coffeeで今後の開発を任意で支援**
 できます。支援はコード署名、Windows／macOS／LinuxのGPU実機検証、ビルドサービス、開発用AI・APIの
 費用に充てます。支援による機能解放やライセンス変更はありません。
 

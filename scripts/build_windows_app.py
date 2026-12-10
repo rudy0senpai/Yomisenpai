@@ -4,6 +4,7 @@ import argparse
 import importlib.metadata
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -220,6 +221,47 @@ def copy_public_files(
             shutil.copy2(source, DIST_APP / filename)
 
 
+def write_windows_version_file(version: str) -> Path:
+    """Write a PyInstaller version resource with the Yomisenpai identity."""
+    match = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
+    if match is None:
+        raise ValueError(f"unsupported app version for version resource: {version!r}")
+    file_version = tuple(int(part) for part in match.groups()) + (0,)
+    numeric_version = ".".join(str(part) for part in file_version[:3])
+    path = BUILD_DIR / "Yomisenpai.version.txt"
+    path.write_text(
+        "VSVersionInfo(\n"
+        "  ffi=FixedFileInfo(\n"
+        f"    filevers={file_version!r},\n"
+        f"    prodvers={file_version!r},\n"
+        "    mask=0x3f,\n"
+        "    flags=0x0,\n"
+        "    OS=0x40004,\n"
+        "    fileType=0x1,\n"
+        "    subtype=0x0,\n"
+        "    date=(0, 0)\n"
+        "  ),\n"
+        "  kids=[\n"
+        "    StringFileInfo([\n"
+        "      StringTable('040904B0', [\n"
+        "        StringStruct('CompanyName', 'Yomisenpai'),\n"
+        "        StringStruct('FileDescription', 'Yomisenpai manga and comic reader'),\n"
+        f"        StringStruct('FileVersion', '{numeric_version}.0'),\n"
+        "        StringStruct('InternalName', 'Yomisenpai'),\n"
+        "        StringStruct('OriginalFilename', 'Yomisenpai.exe'),\n"
+        "        StringStruct('ProductName', 'Yomisenpai'),\n"
+        f"        StringStruct('ProductVersion', '{numeric_version}.0'),\n"
+        "        StringStruct('LegalCopyright', 'Copyright (c) 2026 Yomisenpai contributors'),\n"
+        "      ])\n"
+        "    ]),\n"
+        "    VarFileInfo([VarStruct('Translation', [1033, 1200])])\n"
+        "  ]\n"
+        ")\n",
+        encoding="utf-8",
+    )
+    return path
+
+
 def smoke_test(executable: Path) -> None:
     with TemporaryDirectory(prefix="yomisenpai-windows-build-") as temporary:
         temporary_path = Path(temporary)
@@ -302,6 +344,9 @@ def main() -> None:
     (BUILD_DIR / "Yomisenpai.spec").unlink(missing_ok=True)
     shutil.rmtree(DIST_APP, ignore_errors=True)
     app_icon = build_app_icon()
+    version_file = write_windows_version_file(
+        importlib.metadata.version("mangacrisp")
+    )
     archive_tool_dir = (
         None
         if args.without_archive_tool
@@ -322,6 +367,8 @@ def main() -> None:
         "Yomisenpai",
         "--icon",
         str(app_icon),
+        "--version-file",
+        str(version_file),
         "--paths",
         str(ROOT_DIR / "src"),
         "--distpath",

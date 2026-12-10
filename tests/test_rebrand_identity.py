@@ -78,6 +78,10 @@ def test_owner_decision_identifier() -> None:
     assert "io.github.rudy0senpai.yomisenpai" in status
     assert "TODO: Yomisenpai support page" in status
 
+    for relative in ("about_dialog.py", "viewer.py", "platform/capture_linux.py"):
+        source = (SRC / relative).read_text(encoding="utf-8")
+        assert "APP_BUNDLE_IDENTIFIER" in source, relative
+
 
 def test_exact_upstream_copyright_line_and_bundle() -> None:
     license_text = (REPO / "LICENSE").read_text(encoding="utf-8")
