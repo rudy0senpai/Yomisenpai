@@ -61,8 +61,8 @@ resource showing product version `0.1.0.dev0`.
 - AI, PDF, and display cache: `%LOCALAPPDATA%\Yomisenpai`
 - Default library: `%USERPROFILE%\Yomisenpai Library`
 
-Legacy `MangaCrisp` and `RAIV` locations are migrated on first launch when the
-user has not chosen a custom library.
+Legacy RAIV locations are migrated on first launch when the user has not
+chosen a custom library.
 
 ## License
 
