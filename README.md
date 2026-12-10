@@ -1,76 +1,113 @@
-# Yomisenpai
+<p align="center">
+  <img src="assets/branding/ICON.png" alt="Yomisenpai icon" width="160">
+</p>
 
-Built on MangaCrisp (MIT License). The upstream MIT text is in
-[LICENSE-MangaCrisp.txt](LICENSE-MangaCrisp.txt).
+<h1 align="center">Yomisenpai</h1>
 
-Yomisenpai is a desktop manga and comic reader for Windows, macOS, and Linux.
-It opens PDF, CBZ, CBR, ZIP, RAR, 7z, image folders, and individual images. It
-provides a bookshelf, two-page reading, bookmarks, reading status, search, page
-overview, zoom/pan, and optional Real-CUGAN AI upscaling. Manual sequential
-screen capture and a single-page reader layout are included on supported
-platforms.
+<p align="center">
+  An anime-inspired desktop reading environment for manga, novels, PDFs and, eventually, expressive narration.
+</p>
+
+<p align="center">
+  <b>Status:</b> early development, not released yet &nbsp;|&nbsp; <b>Platforms:</b> Windows (verified), Linux (planned) &nbsp;|&nbsp; <b>By:</b> Rudy0senpai
+</p>
+
+---
+
+## What is Yomisenpai?
+
+Yomisenpai aims to be more than another reader. It is meant to be one calm, offline-first place to organize your own digital library, read comfortably, and listen to your stories, wrapped in a dark, midnight-purple look that stays out of the way of the page.
+
+Reading always comes first. Atmosphere, sound and visual effects are optional and can be turned off.
 
 ## Current state
 
-- Version: `0.1.0.dev0` (placeholder; the owner will confirm).
-- Yomisenpai is a hard fork of MangaCrisp. Upstream merges are stopped; only
-  security fixes are cherry-picked.
-- Windows one-folder builds are produced by the project build script and smoke
-  tested. They are not a stable release, installer, or public download.
-- The application uses the import package `mangacrisp_app` while the Python
-  distribution, console script, and build metadata use `yomisenpai`.
-- Upstream README and installation documents were archived without edits under
-  [docs/upstream/](docs/upstream/).
+Yomisenpai is built on top of the open-source [MangaCrisp](https://github.com/jydie5/MangaCrisp) reader (MIT License). What works today comes mostly from that foundation, plus the Yomisenpai additions listed below.
 
-## Run from source
+**Reading and library (inherited from the foundation)**
+- Comic and manga reading from CBZ, CBR, ZIP, RAR, 7z / CB7 archives and image folders
+- PDF reading
+- A local library with reading-progress records and backup/restore
+- Optional AI image upscaling (Real-CUGAN via Vulkan; needs a compatible GPU)
 
-Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+**Added by Yomisenpai so far**
+- New identity: name, official icon, and a Credits & Licenses screen
+- Ten data-driven themes (six immersive, four standard), validated JSON with safe import and export
+- Bundled local fonts (Cormorant Garamond and Outfit) that work offline
+- Interface sounds and optional ambient audio, off by default, with volume and mute controls
+- Optional paper and wood textures, off by default
+- Privacy by default: no telemetry and no automatic update checks
 
-```powershell
-git clone <this-fork-repository> Yomisenpai
-Set-Location Yomisenpai
-uv sync --extra app --extra dev
-uv run yomisenpai --bookshelf
+## Planned (not implemented yet)
+
+These are goals, not features you can use today:
+
+- Novel, light novel and EPUB reading
+- PDF Studio: annotation, page organization and editing
+- Narration Studio: text-to-speech with scene-aware delivery, configurable narrator voices and optional character voices
+- The "Grand Library" and reading-sanctuary environments from the design prototype
+- Optional character companion
+- Reading statistics, goals and recommendations
+- Linux packages
+
+The design target is the interactive prototype in [`docs/design/prototype.html`](docs/design/prototype.html). It is a visual reference, not the application.
+
+## Getting started (from source)
+
+Requirements: Python 3.13 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone https://github.com/rudy0senpai/Yomisenpai.git
+cd Yomisenpai
+uv sync --python 3.13 --extra dev
+uv run yomisenpai
 ```
 
-Run the tests with:
+Run the tests:
 
-```powershell
-uv run pytest
+```bash
+uv run pytest -q
 ```
 
-## Build for Windows
+### Build for Windows
 
-Build on Windows x64. The build fetches pinned build tools and the optional
-Real-CUGAN engine, then runs the packaged smoke test:
-
-```powershell
-uv sync --extra app --extra dev
+```bash
 uv run python scripts/build_windows_app.py
 ```
 
-The application is written to `dist/Yomisenpai/Yomisenpai.exe`. Keep the entire
-`dist/Yomisenpai` folder together; copying only the executable is not supported.
-The build output includes
-`dist/Yomisenpai/_internal/yomisenpai-0.1.0.dev0.dist-info` and an EXE version
-resource showing product version `0.1.0.dev0`.
+The result is `dist/Yomisenpai/Yomisenpai.exe`, built as a folder (onedir) so that the Qt libraries stay replaceable. The build downloads some third-party pieces at build time (such as the Vulkan SDK, 7-Zip and the Real-CUGAN engine), so it needs an internet connection and Git.
 
-## Data locations
+Linux build scripts exist but have not been verified yet.
 
-- Settings and database: `%APPDATA%\Yomisenpai`
-- AI, PDF, and display cache: `%LOCALAPPDATA%\Yomisenpai`
-- Default library: `%USERPROFILE%\Yomisenpai Library`
+## Your files, your library
 
-Legacy RAIV locations are migrated on first launch when the user has not
-chosen a custom library.
+Yomisenpai reads files you already own. It does not include, sell or distribute manga, novels or other copyrighted works, and it does not ship with piracy sources. See [`CONTENT_SOURCE_POLICY.md`](CONTENT_SOURCE_POLICY.md). Your original files are never modified; reading progress is stored separately.
 
-## License
+## Project layout
 
-Code: MIT, see [LICENSE](LICENSE). Built on MangaCrisp (MIT License); the
-upstream text is in [LICENSE-MangaCrisp.txt](LICENSE-MangaCrisp.txt). Bundled
-Real-CUGAN and third-party dependencies have their own notices in the build's
-`licenses/` directory and in `THIRD_PARTY_NOTICES.md`.
+| Path | Contents |
+|---|---|
+| `src/mangacrisp_app/` | Application code (the internal package name is kept from the foundation for now) |
+| `assets/` | Branding, fonts, themes, sounds and textures, each with recorded provenance |
+| `docs/design/` | The visual prototype |
+| `docs/decisions/` | Architecture decision records |
+| `docs/audit/` | License evidence for shipped assets |
+| `docs/upstream/` | The original MangaCrisp documentation, unchanged |
+| `scripts/` | Build and packaging scripts |
+| `test/`, `tests/` | Automated tests |
 
-License TODO: the owner must confirm the fork's release license and the final
-third-party notice set before publishing. This README does not replace that
-confirmation.
+## Licenses and credits
+
+- **Yomisenpai's own license has not been chosen yet.** Until it is, the Yomisenpai-specific changes are all rights reserved.
+- Yomisenpai is built on **MangaCrisp** (MIT License), Copyright (c) 2026 MangaCrisp contributors. The upstream license text is in [`LICENSE`](LICENSE).
+- Qt and PySide6 are used under the LGPL-3.0; 7-Zip and other bundled components carry their own licenses. See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- Fonts (Cormorant Garamond, Outfit) are under the SIL Open Font License 1.1.
+- Sounds and textures come from CC0 sources. Every file is listed with its source in [`ASSET_PROVENANCE.md`](ASSET_PROVENANCE.md) and [`docs/audit/ASSET_LICENSE_EVIDENCE.md`](docs/audit/ASSET_LICENSE_EVIDENCE.md).
+- The Yomisenpai icon is artwork supplied by the project owner.
+- The same information is available inside the app under **About > Credits & Licenses**.
+
+Full dependency and risk documentation: [`LICENSE_AUDIT.md`](LICENSE_AUDIT.md), [`SBOM.md`](SBOM.md), [`COMMERCIAL_RISK_REPORT.md`](COMMERCIAL_RISK_REPORT.md).
+
+## Status of this repository
+
+This is a private, in-progress project. Things change often, and the architecture decisions in `docs/decisions/` are not all final.
