@@ -1,7 +1,7 @@
 # Phase 1 — Asset Provenance
 
 **Project:** Yomisenpai  
-**Date:** 2026-12-09  
+**Date:** 2026-12-10
 **Scope:** Provenance of non-code assets: fonts, icons, images, demo content, models, voice data, and any bundled or downloaded media. This is an engineering provenance register, not a legal opinion.
 
 **Principle:** user-owned local files must remain under user control. The application must not bundle copyrighted manga/manhwa/manhua/webtoon/novel/PDF content. Any bundled or downloaded asset must have a documented source, license, and redistribution status.
@@ -100,7 +100,7 @@ The full policy is in `CONTENT_SOURCE_POLICY.md`. In summary:
 
 ## 6. M1.5 official branding and application asset register
 
-**Date:** 2026-12-09  
+**Date:** 2026-12-10
 **Scope:** Owner-supplied icon and generated variants, bundled fonts, Kenney interface/UI audio, CC0 ambience, and CC0 paper/wood textures. The runtime uses the curated interface sounds, two ambience loops, the paper/wood subtle textures, and the official icon. Full Kenney packs and the Paper 003 PBR archive are retained in the git-ignored `assets/_sources/` tree for source/provenance.
 
 | Path | Source page URL | Author | License | License URL | Date fetched | SHA-256 | Notes |
@@ -154,14 +154,14 @@ The full Kenney packs, the Paper 003 PBR archive, the wood diffuse map, and the 
 
 The owner-supplied icon is recorded as owner-provided artwork. Hermes is not recorded as its creator. Generated icon variants are derived from the owner master and are not new artwork.
 
-## 8. C2 license re-check (2026-12-10)
+## 8. C2 re-check and F1 restoration (2026-12-10)
 
-The following derived assets were removed from the build because their source pages do not literally say CC0 1.0 / Public Domain. Their source archives remain in `assets/_sources/` for provenance only; they are not shipped or packaged.
+The owner corrected the CC0 rule: a license field or statement saying "CC0" on the asset's own page is sufficient evidence for CC0 1.0 Universal. The three derived assets below were rejected under the old literal-version rule; they are restored in F1 and are no longer rejected. The exact page wording is:
 
 | File | Source page URL | Exact page wording | Decision |
 | --- | --- | --- | --- |
-| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Removed from build |
-| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Removed from build |
-| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Removed from build |
+| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Restored in F1; page-level CC0 is sufficient. |
+| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Restored in F1; page-level CC0 is sufficient. |
+| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Restored in F1; page-level CC0 is sufficient. |
 
-`assets/audio/ambience/celestial-wind.ogg` (Écrivain) was retained because its page has "License(s): CC0" and the comment "Sounds great, loops well, is public domain = perfect for my game !".
+`assets/audio/ambience/celestial-wind.ogg` (Écrivain) was retained because its page has "License(s): CC0" and the comment "Sounds great, loops well, is public domain = perfect for my game !". The restored files are exact historical blobs; their hashes are unchanged.

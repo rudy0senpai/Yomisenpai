@@ -3,7 +3,7 @@
 **Project:** Yomisenpai  
 **Date:** 2026-12-10  
 **Scope:** Every curated shipped sound, ambient loop, texture, and font in `assets/`, plus the shipped font metadata files and the existing dist inventory. License copies are saved under `docs/audit/licenses/`.  
-**Status:** Complete for the curated build inputs. The existing dist is stale relative to A1 and still contains the rejected full packs and source files; A3 rebuilds it. C2 re-check on 2026-12-10 removed `crimson-fireplace.ogg`, `paper_subtle.png`, and `wood_subtle.png` from the build because their source pages do not literally say CC0 1.0 / Public Domain; `celestial-wind.ogg` remains because its page has public-domain wording.
+**Status:** Complete for the curated build inputs. F1 restored `crimson-fireplace.ogg`, `paper_subtle.png`, and `wood_subtle.png` on 2026-12-10 under the owner's corrected rule: a license field or statement saying `CC0` on the asset's own page is sufficient evidence for CC0 1.0 Universal. The build now has 8 interface sounds, 2 ambience loops, 2 textures, and 3 fonts = 15 assets. C2's earlier rejection is superseded; the source files remain in `assets/_sources/` for provenance.
 
 ## 1. Method and license copies
 
@@ -51,8 +51,8 @@ Flags: Wind has public-domain wording in comments, but the page does not print t
 
 | File | Source page URL | Exact page wording | License copy | SHA-256 | Creator site checked | Flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| `assets/audio/ambience/celestial-wind.ogg` | https://opengameart.org/content/icy-heights (Écrivain) | "License(s): CC0"; comments include "is public domain = perfect for my game" and "thanks for putting it under CC0" | `docs/audit/licenses/CC0-1.0-Universal.txt` | `ae90e35900528c4e5fa85fe510b2c46e98079935fa8fb975d5a0e1df19357fc8` | Yes | No flag under public-domain wording; version string not printed |
-| `assets/audio/ambience/crimson-fireplace.ogg` | https://opengameart.org/content/fireplace-sound-loop (PagDev) | "License(s): CC0"; author comment: "It's cc0 so you can do whatever you want with it." | `docs/audit/licenses/CC0-1.0-Universal.txt` | `b11ecbf9cc382e919a16f5ed9c0e55b1f9871ab7d7acb97c23e8e1465e540b55` | Yes | Flag: page says "CC0" / "cc0", not "CC0 1.0 Universal" or "Public Domain" |
+| `assets/audio/ambience/celestial-wind.ogg` | https://opengameart.org/content/icy-heights (Écrivain) | "License(s): CC0"; comments include "is public domain = perfect for my game" and "thanks for putting it under CC0" | `docs/audit/licenses/CC0-1.0-Universal.txt` | `ae90e35900528c4e5fa85fe510b2c46e98079935fa8fb975d5a0e1df19357fc8` | Yes | None under corrected rule; page-level CC0 is sufficient. |
+| `assets/audio/ambience/crimson-fireplace.ogg` | https://opengameart.org/content/fireplace-sound-loop (PagDev) | "License(s): CC0"; author comment: "It's cc0 so you can do whatever you want with it." | `docs/audit/licenses/CC0-1.0-Universal.txt` | `b11ecbf9cc382e919a16f5ed9c0e55b1f9871ab7d7acb97c23e8e1465e540b55` | Yes | None under corrected rule; page-level CC0 is sufficient. |
 
 ## 4. Shipped textures
 
@@ -65,8 +65,10 @@ Flags: Both pages state CC0 but do not print the "1.0 Universal" version string 
 
 | File | Source page URL | Exact page wording | License copy | SHA-256 | Creator site checked | Flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| `assets/textures/paper_subtle.png` | https://ambientcg.com/view?id=Paper003 | "All assets are released under the Creative Commons CC0 license." | `docs/audit/licenses/CC0-1.0-Universal.txt` | `127c072d214840405b5f59fe89206d2cdf199daa19829a266c1edfe2e8a10e5c` | Yes | Flag: page says "Creative Commons CC0 license", not "CC0 1.0 Universal" or "Public Domain" |
-| `assets/textures/wood_subtle.png` | https://polyhaven.com/a/wood_table_001 | "CC0" under Authors | `docs/audit/licenses/CC0-1.0-Universal.txt` | `c7e9187aa6ba822a38aa4ed3372da562fbb923ab39109d2a6f76d0cb0771ec5c` | Yes | Flag: page says "CC0", not "CC0 1.0 Universal" or "Public Domain" |
+| `assets/textures/paper_subtle.png` | https://ambientcg.com/view?id=Paper003 | "All assets are released under the Creative Commons CC0 license." | `docs/audit/licenses/CC0-1.0-Universal.txt` | `127c072d214840405b5f59fe89206d2cdf199daa19829a266c1edfe2e8a10e5c` | Yes | None under corrected rule; page-level CC0 is sufficient. |
+| `assets/textures/wood_subtle.png` | https://polyhaven.com/a/wood_table_001 | "CC0" under Authors | `docs/audit/licenses/CC0-1.0-Universal.txt` | `c7e9187aa6ba822a38aa4ed3372da562fbb923ab39109d2a6f76d0cb0771ec5c` | Yes | None under corrected rule; page-level CC0 is sufficient. |
+
+F1 restored both textures on 2026-12-10. They are now shipped; the full PBR/diffuse source files remain in `assets/_sources/` for provenance only.
 
 ## 5. Shipped fonts
 
@@ -94,6 +96,8 @@ Flag: None; the pages literally state OFL Version 1.1.
 
 ## 6. Considered and rejected
 
+The full Kenney packs, the Paper 003 PBR archive, the wood diffuse map, and the ambience source loops are redundant packaged inputs and remain source-only. The three curated assets below were rejected under the old literal-version rule; under the owner's corrected rule their page-level `CC0` statements are sufficient, and F1 restored them. They are no longer rejected candidates.
+
 | Candidate | Reason | Handling |
 | --- | --- | --- |
 | `assets/audio/interface-sounds.zip` and `assets/audio/interface-sounds/` (full Kenney Interface Sounds pack) | Build uses 8 curated sounds; the full pack is redundant and is not packaged | Moved to `assets/_sources/`; archive SHA-256 `f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232`; per-file inventory in `ASSET_PROVENANCE.md` §7 |
@@ -107,16 +111,20 @@ No other asset candidates were considered. The two untracked markdown suggestion
 
 ## 7. Verification summary
 
-- Curated build inputs: 8 interface sounds, 1 ambient loop, 0 textures, and 3 fonts = 12 assets. All are covered by full CC0 1.0 or OFL 1.1 license copies.
-- Flags: 4 pages do not print the "CC0 1.0 Universal" or "Public Domain" wording: Kenney ("CC0 License"), Fireplace ("CC0" / "It's cc0"), Paper 003 ("Creative Commons CC0 license"), and Wood Table 001 ("CC0"). The wind page has a public-domain comment and "CC0"; its version string is not printed, but its public-domain wording satisfies the criterion. The fonts are literal OFL Version 1.1.
-- C2 removed Fireplace, Paper 003, and Wood Table 001 from the build because their pages do not literally say CC0 1.0 / Public Domain. The wind loop remains. The removed derived files are no longer packaged; their source archives remain in `assets/_sources/` for provenance only.
+- Curated build inputs: 8 interface sounds, 2 ambient loops, 2 textures, and 3 fonts = 15 assets. All are covered by full CC0 1.0 or OFL 1.1 license copies.
+- Flags: none under the corrected rule. Every CC0 asset's own page has a `CC0` field or statement; every font's license page literally states OFL Version 1.1. The earlier version-string-only flags were superseded by the owner's correction on 2026-12-10.
+- F1 restored Fireplace, Paper 003, and Wood Table 001 from their exact historical blobs. The three files were not re-downloaded or regenerated; their SHA-256 values still match the old evidence. The wind loop remains.
 - No other asset candidates were considered. The two untracked markdown suggestion notes are not assets and were not added.
 
-## 8. C2 license re-check (2026-12-10)
+## 8. F1 restoration and corrected CC0 rule (2026-12-10)
+
+The owner corrected the evidence rule: "CC0" means CC0 1.0 Universal, and a license field or statement saying "CC0" on the asset's own page is sufficient. Reject only when the license is missing, is CC BY / SA / NC, is contradictory between sources, or the page claims a derived work with no source.
 
 | File | Source page URL | Exact page wording | Decision |
 | --- | --- | --- | --- |
-| `assets/audio/ambience/celestial-wind.ogg` (Écrivain) | https://opengameart.org/content/icy-heights | `License(s): CC0`; comments include "Sounds great, loops well, is public domain = perfect for my game !" and "Nice, thanks for putting it under CC0!" | Keep: public-domain wording present. |
-| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Remove from build: no "CC0 1.0" or "Public Domain" wording. |
-| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Remove from build: no "CC0 1.0" or "Public Domain" wording. |
-| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Remove from build: no "CC0 1.0" or "Public Domain" wording. |
+| `assets/audio/ambience/celestial-wind.ogg` (Écrivain) | https://opengameart.org/content/icy-heights | `License(s): CC0`; comments include "Sounds great, loops well, is public domain = perfect for my game !" and "Nice, thanks for putting it under CC0!" | Retained; page-level CC0 and public-domain wording. |
+| `assets/audio/ambience/crimson-fireplace.ogg` (PagDev) | https://opengameart.org/content/fireplace-sound-loop | `License(s): CC0`; "Yes of course. It's cc0 so you can do whatever you want with it. A mention in your game would be nice, but not necessary" | Restored in F1; page-level CC0 is sufficient. |
+| `assets/textures/paper_subtle.png` (Paper 003) | https://ambientcg.com/view?id=Paper003 | "Yes. All assets are released under the Creative Commons CC0 license, making them free to use without attribution - even in commercial circumstances." | Restored in F1; page-level CC0 is sufficient. |
+| `assets/textures/wood_subtle.png` (Wood Table 001) | https://polyhaven.com/a/wood_table_001 | License: CC0 | Restored in F1; page-level CC0 is sufficient. |
+
+The three restored files are the exact blobs from before the C2 removal; their SHA-256 values are unchanged. `assets/_sources/` still holds the full source packs and original media for provenance only.

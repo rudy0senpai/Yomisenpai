@@ -156,27 +156,47 @@ def test_ambience_manager_disabled_by_default_and_tts_ducking() -> None:
         manager.shutdown()
 
 
-def test_texture_manager_is_optional_and_theme_mapped() -> None:
+def test_texture_manager_maps_paper_and_wood_to_their_themes(qapp) -> None:
     manager = TextureManager(default_preferences())
-    assert manager.texture_name() is None
-    assert manager.root_rule(default_preferences()) is None
+    cases = {
+        "Celestial Library": "paper",
+        "Midnight": "paper",
+        "Crimson Archive": "wood",
+        "Traditional": "wood",
+        "Sakura Dreams": None,
+    }
+    for theme, expected in cases.items():
+        preferences = default_preferences()
+        preferences["textures"]["enabled"] = expected is not None
+        preferences["theme"] = theme
+        manager.configure(preferences)
+        assert manager.texture_name() == expected
+        if expected is None:
+            assert manager.root_rule(preferences) is None
+            continue
+        rule = manager.root_rule(preferences)
+        assert rule is not None
+        assert f"{expected}_subtle.png" in rule
 
-    preferences = default_preferences()
-    preferences["textures"]["enabled"] = True
-    preferences["theme"] = "Celestial Library"
-    manager.configure(preferences)
-    # C2 removed the paper texture; no built-in theme maps a texture.
-    assert manager.texture_name() is None
-    assert manager.root_rule(preferences) is None
 
-    preferences["theme"] = "Sakura Dreams"
-    manager.configure(preferences)
-    assert manager.texture_name() is None
-    assert manager.root_rule(preferences) is None
-
-    preferences["theme"] = "Crimson Archive"
-    manager.configure(preferences)
-    assert manager.texture_name() is None
+def test_ambience_manager_maps_themes_to_cc0_beds() -> None:
+    cases = {
+        "Celestial Library": "celestial-wind.ogg",
+        "Midnight": "celestial-wind.ogg",
+        "Crimson Archive": "crimson-fireplace.ogg",
+        "Traditional": "crimson-fireplace.ogg",
+    }
+    for theme, expected in cases.items():
+        manager = AmbienceManager(default_preferences())
+        preferences = default_preferences()
+        preferences["ambience"]["enabled"] = True
+        preferences["theme"] = theme
+        manager.configure(preferences)
+        assert manager._ambience_name() == expected
+        assert manager.should_play() is True
+        assert manager._path().name == expected
+        assert manager._path().is_file()
+        manager.shutdown()
 
 
 def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
@@ -215,7 +235,7 @@ def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
     assert saved["textures"]["enabled"] is True
     assert saved["motion"]["reduce_motion"] is True
     assert window.preferences["theme"] == "Crimson Archive"
-    assert window.texture_manager.texture_name() is None
+    assert window.texture_manager.texture_name() == "wood"
     assert "#C97B6A" in window.header.styleSheet()
 
 
@@ -238,7 +258,7 @@ def test_bookshelf_icon_and_default_theme(qapp, bookshelf) -> None:
     preferences["textures"]["enabled"] = True
     window._apply_preferences(preferences)
     assert window.preferences["theme"] == "Crimson Archive"
-    assert window.texture_manager.texture_name() is None
+    assert window.texture_manager.texture_name() == "wood"
     assert "#C97B6A" in window.header.styleSheet()
 
 
