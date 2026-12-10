@@ -115,7 +115,7 @@ jobs:
         shell: pwsh
         run: |
           $archive = Get-ChildItem `
-            -Path "dist/MangaCrisp-*-windows-x64-portable-preview.zip" |
+            -Path "dist/Yomisenpai-*-windows-x64-portable-preview.zip" |
             Select-Object -First 1
           if ($null -eq $archive) {
             throw "Windows preview ZIP was not created"
@@ -127,12 +127,12 @@ jobs:
       - name: Upload verified workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MangaCrisp-windows-x64-preview-${{ github.sha }}
+          name: Yomisenpai-windows-x64-preview-${{ github.sha }}
           if-no-files-found: error
           retention-days: 30
           path: |
-            dist/MangaCrisp-*-windows-x64-portable-preview.zip
-            dist/MangaCrisp-*-windows-x64-portable-preview.zip.sha256
+            dist/Yomisenpai-*-windows-x64-portable-preview.zip
+            dist/Yomisenpai-*-windows-x64-portable-preview.zip.sha256
             dist/windows-distribution-audit.json
             dist/windows-portable-manifest.json
 
@@ -193,7 +193,7 @@ jobs:
             "dist/windows-portable-manifest.json" `
             --repo $env:GITHUB_REPOSITORY `
             --target $env:GITHUB_SHA `
-            --title "MangaCrisp Windows Development Preview" `
+            --title "Yomisenpai Windows Development Preview" `
             --notes-file $notesPath `
             --prerelease
 
@@ -201,7 +201,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: MangaCrisp-windows-preview-diagnostics-${{ github.sha }}
+          name: Yomisenpai-windows-preview-diagnostics-${{ github.sha }}
           if-no-files-found: error
           retention-days: 7
           path: |

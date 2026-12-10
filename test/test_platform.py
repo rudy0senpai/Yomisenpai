@@ -24,33 +24,33 @@ from mangacrisp_app.viewer import parse_args, should_open_bookshelf
 
 
 def test_smoke_test_opens_isolated_bookshelf() -> None:
-    args = parse_args(["mangacrisp", "--smoke-test"])
+    args = parse_args(["yomisenpai", "--smoke-test"])
 
     assert args.smoke_test is True
     assert should_open_bookshelf(args) is True
 
 
 def test_macos_application_directories_preserve_existing_layout(tmp_path: Path) -> None:
-    paths = macos_directories("MangaCrisp", "RAIV", home=tmp_path)
+    paths = macos_directories("Yomisenpai", "RAIV", home=tmp_path)
 
-    assert paths.app_support_dir == tmp_path / "Library" / "Application Support" / "MangaCrisp"
-    assert paths.cache_dir == tmp_path / "Library" / "Caches" / "MangaCrisp"
-    assert paths.default_library_dir == tmp_path / "MangaCrisp Library"
+    assert paths.app_support_dir == tmp_path / "Library" / "Application Support" / "Yomisenpai"
+    assert paths.cache_dir == tmp_path / "Library" / "Caches" / "Yomisenpai"
+    assert paths.default_library_dir == tmp_path / "Yomisenpai Library"
 
 
 def test_windows_application_directories_use_roaming_and_local_data(tmp_path: Path) -> None:
     roaming = tmp_path / "Roaming"
     local = tmp_path / "Local"
     paths = windows_directories(
-        "MangaCrisp",
+        "Yomisenpai",
         "RAIV",
         home=tmp_path / "Home",
         environ={"APPDATA": str(roaming), "LOCALAPPDATA": str(local)},
     )
 
-    assert paths.app_support_dir == roaming / "MangaCrisp"
-    assert paths.cache_dir == local / "MangaCrisp"
-    assert paths.default_library_dir == tmp_path / "Home" / "MangaCrisp Library"
+    assert paths.app_support_dir == roaming / "Yomisenpai"
+    assert paths.cache_dir == local / "Yomisenpai"
+    assert paths.default_library_dir == tmp_path / "Home" / "Yomisenpai Library"
     assert paths.legacy_app_support_dir == roaming / "RAIV"
 
 
@@ -98,7 +98,7 @@ def test_windows_bundled_archive_tool_is_next_to_frozen_executable(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    executable = tmp_path / "MangaCrisp.exe"
+    executable = tmp_path / "Yomisenpai.exe"
     monkeypatch.setattr(windows_platform.sys, "executable", str(executable))
     monkeypatch.delattr(windows_platform.sys, "_MEIPASS", raising=False)
 

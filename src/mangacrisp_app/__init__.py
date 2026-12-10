@@ -1,3 +1,3 @@
-"""MangaCrisp application package."""
+"""Yomisenpai application package."""
 
 __all__ = ["main"]

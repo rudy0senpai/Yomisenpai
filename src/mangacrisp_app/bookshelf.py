@@ -10,6 +10,7 @@ from pathlib import Path
 from mangacrisp_app import resources
 from mangacrisp_app.archive_utils import is_image, natural_sort_key
 from mangacrisp_app.about_dialog import AboutDialog
+from mangacrisp_app.credits_dialog import CreditsDialog
 from mangacrisp_app.ambience_manager import AmbienceManager
 from mangacrisp_app.branding import APP_NAME
 from mangacrisp_app.capture_window import CaptureWindow
@@ -302,8 +303,8 @@ def bookshelf_shortcuts_text() -> str:
             "Command/Ctrl+クリック, Shift+クリック: 複数選択",
             "右クリック: 読む / 進捗を変更 / 本棚から削除",
             "Delete: 選択中の本を本棚から削除。元ZIP/RARは残す",
-            "本棚から削除: 確認後、MangaCrisp管理フォルダを削除。元ZIP/RARは残す",
-            "保存先を開く: ファイル管理画面でMangaCrisp Libraryを表示",
+            "本棚から削除: 確認後、Yomisenpai管理フォルダを削除。元ZIP/RARは残す",
+            "保存先を開く: ファイル管理画面でYomisenpai Libraryを表示",
             "H / ?: このヘルプを表示",
         ]
     )
@@ -539,7 +540,7 @@ def delete_confirmation_text(titles: list[str], preview_limit: int = DELETE_CONF
     if count > len(shown):
         lines.append(tr("ほか{count}冊", count=count - len(shown)))
     detail = "\n".join(lines) + "\n\n" + tr(
-        "MangaCrispが作成した展開済みフォルダ、読書位置、しおりを削除します。\n元のZIP/RAR/7zファイルは削除しません。"
+        "Yomisenpaiが作成した展開済みフォルダ、読書位置、しおりを削除します。\n元のZIP/RAR/7zファイルは削除しません。"
     )
     return question, detail
 
@@ -667,6 +668,9 @@ class BookshelfWindow(QMainWindow):
         settings_action = QAction("Settings", more_menu)
         settings_action.triggered.connect(self.open_settings)
         more_menu.addAction(settings_action)
+        credits_action = QAction("Credits & Licenses", more_menu)
+        credits_action.triggered.connect(lambda: CreditsDialog(self).exec())
+        more_menu.addAction(credits_action)
         about_action = QAction("About", more_menu)
         about_action.triggered.connect(self.show_about)
         more_menu.addAction(about_action)
@@ -1021,7 +1025,7 @@ class BookshelfWindow(QMainWindow):
         message = QMessageBox(self)
         message.setWindowTitle(tr("本棚保存先"))
         message.setIcon(QMessageBox.Information)
-        message.setText(tr("MangaCrispの本棚保存先を確認してください。"))
+        message.setText(tr("Yomisenpaiの本棚保存先を確認してください。"))
         message.setInformativeText(
             tr(
                 "展開済み漫画は容量が大きくなるため、ファイル管理画面で見つけやすい場所に保存します。\n\n現在の保存先:\n{path}",
@@ -1045,7 +1049,7 @@ class BookshelfWindow(QMainWindow):
         QMessageBox.information(
             self,
             tr("言語設定"),
-            tr("言語設定を保存しました。MangaCrispを再起動すると反映されます。"),
+            tr("言語設定を保存しました。Yomisenpaiを再起動すると反映されます。"),
         )
 
     def eventFilter(self, watched, event) -> bool:

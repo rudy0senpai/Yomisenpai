@@ -7,8 +7,8 @@ directory.
 ## Baseline layout
 
 ```text
-dist/MangaCrisp/
-  MangaCrisp.exe
+dist/Yomisenpai/
+  Yomisenpai.exe
   _internal/
     engines/realcugan-ncnn-vulkan/
       realcugan-ncnn-vulkan.exe

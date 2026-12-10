@@ -173,7 +173,7 @@ def run_while_processing_events(function: Callable[[], object]) -> object:
         except BaseException as exc:  # noqa: BLE001 - re-raised on the Qt thread.
             outcome["error"] = exc
 
-    thread = threading.Thread(target=worker, name="MangaCrisp portal", daemon=True)
+    thread = threading.Thread(target=worker, name="Yomisenpai portal", daemon=True)
     thread.start()
     while thread.is_alive():
         QCoreApplication.processEvents(QEventLoop.AllEvents, 30)
@@ -202,7 +202,7 @@ class _PortalConnection:
 
     def _register_application(self) -> None:
         # Host (unsandboxed) apps must register before other portal calls so
-        # that permissions are stored for MangaCrisp rather than for the
+        # that permissions are stored for Yomisenpai rather than for the
         # launching process. This fails harmlessly when the .desktop file is
         # not installed, in which case the portal infers an app ID.
         with suppress(Exception):
@@ -293,7 +293,7 @@ class _PortalShortcutListener(threading.Thread):
     """Owns a GlobalShortcuts portal session and dispatches activations."""
 
     def __init__(self, triggers: dict[str, tuple[str, str]], callbacks: dict[str, Callable[[], None]]) -> None:
-        super().__init__(name="MangaCrisp shortcuts", daemon=True)
+        super().__init__(name="Yomisenpai shortcuts", daemon=True)
         self.triggers = triggers
         self.callbacks = callbacks
         self.ready = threading.Event()
@@ -434,7 +434,7 @@ class _X11ShortcutListener(threading.Thread):
     """Grabs keys on a private Xlib connection and dispatches presses."""
 
     def __init__(self, bindings: dict[str, HotkeyBinding], callbacks: dict[str, Callable[[], None]]) -> None:
-        super().__init__(name="MangaCrisp X11 shortcuts", daemon=True)
+        super().__init__(name="Yomisenpai X11 shortcuts", daemon=True)
         self.bindings = bindings
         self.callbacks = callbacks
         self.ready = threading.Event()
@@ -550,7 +550,7 @@ class LinuxScreenCaptureBackend:
         if not self.wayland:
             return PermissionState.GRANTED
         # The first portal screenshot shows the desktop's permission dialog.
-        # GNOME only shows it while MangaCrisp has focus, which is the case
+        # GNOME only shows it while Yomisenpai has focus, which is the case
         # when the user presses the start button. The very first request of a
         # newly registered app is sometimes refused without a dialog, so an
         # immediate refusal is retried once.

@@ -22,7 +22,7 @@ from typing import Any
 
 from .library import CURRENT_SCHEMA_VERSION, LibraryService, utc_now_iso
 
-BACKUP_FORMAT = "mangacrisp-reading-backup"
+BACKUP_FORMAT = "yomisenpai-reading-backup"
 BACKUP_FORMAT_VERSION = 1
 BACKUP_SCOPE = "same-library"
 MAX_BACKUP_BYTES = 16 * 1024 * 1024
@@ -112,7 +112,7 @@ class ReadingBackupDocument:
         return {
             "format": BACKUP_FORMAT,
             "format_version": self.format_version,
-            "app": "MangaCrisp",
+            "app": "Yomisenpai",
             "scope": BACKUP_SCOPE,
             "database_schema_version": self.database_schema_version,
             "created_at": self.created_at,
@@ -518,8 +518,8 @@ def _document_from_payload(value: object) -> ReadingBackupDocument:
     _keys(root, {"format", "format_version", "app", "scope", "database_schema_version", "created_at", "books"})
     if root["format"] != BACKUP_FORMAT:
         raise ReadingBackupValidationError("unsupported reading backup format")
-    if root["app"] != "MangaCrisp" or root["scope"] != BACKUP_SCOPE:
-        raise ReadingBackupValidationError("reading backup is not a MangaCrisp same-library backup")
+    if root["app"] != "Yomisenpai" or root["scope"] != BACKUP_SCOPE:
+        raise ReadingBackupValidationError("reading backup is not a Yomisenpai same-library backup")
     books_value = _list(root["books"], "books")
     books: list[BackupBook] = []
     for index, book_payload in enumerate(books_value):

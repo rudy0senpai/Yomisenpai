@@ -47,13 +47,13 @@ try {
     New-Item -ItemType Directory -Path $temporaryRoot | Out-Null
     Expand-Archive -LiteralPath $archivePath -DestinationPath $temporaryRoot
 
-    $appDirectory = Join-Path $temporaryRoot "MangaCrisp"
-    $executable = Join-Path $appDirectory "MangaCrisp.exe"
+    $appDirectory = Join-Path $temporaryRoot "Yomisenpai"
+    $executable = Join-Path $appDirectory "Yomisenpai.exe"
     $engine = Join-Path $appDirectory (
         "_internal\engines\realcugan-ncnn-vulkan\realcugan-ncnn-vulkan.exe"
     )
     if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
-        throw "The portable ZIP does not contain MangaCrisp.exe."
+        throw "The portable ZIP does not contain Yomisenpai.exe."
     }
     if (-not (Test-Path -LiteralPath $engine -PathType Leaf)) {
         throw "The portable ZIP does not contain the Real-CUGAN engine."

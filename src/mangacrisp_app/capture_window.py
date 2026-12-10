@@ -113,7 +113,7 @@ class CaptureFeedback(QWidget):
         display: CaptureDisplay | None,
         region: CaptureRect | None,
     ) -> None:
-        # A background Qt tool window can activate MangaCrisp on macOS. While
+        # A background Qt tool window can activate Yomisenpai on macOS. While
         # another app is active, the app icon badge is the non-intrusive feedback.
         if QGuiApplication.applicationState() != Qt.ApplicationActive:
             return
@@ -170,7 +170,7 @@ class CaptureWindow(QMainWindow):
         self.signals.package_done.connect(self.on_package_done)
         self.signals.close_ready.connect(self.close)
         self.capture_feedback = CaptureFeedback()
-        self.setWindowTitle(tr("MangaCrisp 連番キャプチャ"))
+        self.setWindowTitle(tr("Yomisenpai 連番キャプチャ"))
         self.setMinimumSize(760, 620)
         self.resize(860, 720)
         self.setStyleSheet(
@@ -212,7 +212,7 @@ class CaptureWindow(QMainWindow):
         form.addRow(tr("セッション名"), self.name_edit)
 
         destination_row = QHBoxLayout()
-        self.destination_edit = QLineEdit(str(Path.home() / "Pictures" / "MangaCrisp Captures"), root)
+        self.destination_edit = QLineEdit(str(Path.home() / "Pictures" / "Yomisenpai Captures"), root)
         destination_row.addWidget(self.destination_edit, 1)
         choose_destination = QPushButton(tr("選択..."), root)
         choose_destination.clicked.connect(self.choose_destination)
@@ -346,7 +346,7 @@ class CaptureWindow(QMainWindow):
         try:
             self.backend.open_permission_settings()
             self.status_label.setText(
-                tr("MangaCrispを有効にした後、アプリを完全に終了して再起動してください。")
+                tr("Yomisenpaiを有効にした後、アプリを完全に終了して再起動してください。")
             )
         except Exception as exc:  # noqa: BLE001 - Platform settings errors are user-facing.
             self.show_error(tr("画面収録設定を開けません: {error}", error=exc))
@@ -468,14 +468,14 @@ class CaptureWindow(QMainWindow):
                     # XDG portals ask for permission in their own dialog.
                     message.setInformativeText(
                         tr(
-                            "もう一度「撮影を開始」を押し、表示される許可ダイアログで許可してください。拒否した場合は、設定のアプリ一覧でMangaCrispのスクリーンショット権限を有効にしてください。"
+                            "もう一度「撮影を開始」を押し、表示される許可ダイアログで許可してください。拒否した場合は、設定のアプリ一覧でYomisenpaiのスクリーンショット権限を有効にしてください。"
                         )
                     )
                     message.exec()
                     return
                 message.setInformativeText(
                     tr(
-                        "システム設定でMangaCrispを有効にし、アプリを完全に終了して再起動してください。"
+                        "システム設定でYomisenpaiを有効にし、アプリを完全に終了して再起動してください。"
                     )
                 )
                 open_button = message.addButton(
@@ -509,7 +509,7 @@ class CaptureWindow(QMainWindow):
         self.start_button.setText(tr("撮影を停止"))
         self.status_label.setText(
             tr(
-                "待機中: {capture} で撮影 / {undo} で直前取消。MangaCrispを開くと管理画面に戻れます。",
+                "待機中: {capture} で撮影 / {undo} で直前取消。Yomisenpaiを開くと管理画面に戻れます。",
                 capture=bindings.capture.label,
                 undo=bindings.undo.label,
             )

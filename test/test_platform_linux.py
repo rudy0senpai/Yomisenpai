@@ -10,22 +10,22 @@ from mangacrisp_app.platform import linux as linux_platform
 
 def test_linux_application_directories_follow_xdg(tmp_path: Path) -> None:
     paths = linux_platform.application_directories(
-        "MangaCrisp",
+        "Yomisenpai",
         "RAIV",
         home=tmp_path / "home",
         environ={"XDG_DATA_HOME": str(tmp_path / "data"), "XDG_CACHE_HOME": str(tmp_path / "cache")},
     )
 
-    assert paths.app_support_dir == tmp_path / "data" / "MangaCrisp"
-    assert paths.cache_dir == tmp_path / "cache" / "MangaCrisp"
-    assert paths.default_library_dir == tmp_path / "home" / "MangaCrisp Library"
+    assert paths.app_support_dir == tmp_path / "data" / "Yomisenpai"
+    assert paths.cache_dir == tmp_path / "cache" / "Yomisenpai"
+    assert paths.default_library_dir == tmp_path / "home" / "Yomisenpai Library"
 
 
 def test_linux_application_directories_default_to_home(tmp_path: Path) -> None:
-    paths = linux_platform.application_directories("MangaCrisp", "RAIV", home=tmp_path, environ={})
+    paths = linux_platform.application_directories("Yomisenpai", "RAIV", home=tmp_path, environ={})
 
-    assert paths.app_support_dir == tmp_path / ".local" / "share" / "MangaCrisp"
-    assert paths.cache_dir == tmp_path / ".cache" / "MangaCrisp"
+    assert paths.app_support_dir == tmp_path / ".local" / "share" / "Yomisenpai"
+    assert paths.cache_dir == tmp_path / ".cache" / "Yomisenpai"
 
 
 def test_linux_open_directory_prefers_xdg_open(tmp_path: Path) -> None:
@@ -82,7 +82,7 @@ def test_linux_bundled_archive_tools_only_when_frozen(tmp_path: Path) -> None:
 
     with (
         patch.object(sys, "frozen", True, create=True),
-        patch.object(sys, "executable", str(tmp_path / "MangaCrisp")),
+        patch.object(sys, "executable", str(tmp_path / "Yomisenpai")),
         patch.object(sys, "_MEIPASS", str(tmp_path / "_internal"), create=True),
     ):
         candidates = linux_platform.bundled_archive_tool_candidates()

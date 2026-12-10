@@ -79,7 +79,7 @@ def diagnostics_text(*, book_count: int, cache_dir: Path) -> str:
         except OSError:
             engine_hash = "unreadable"
     lines = [
-        "MangaCrisp diagnostics",
+        "Yomisenpai diagnostics",
         f"app_version: {app_version()}",
         f"os: {platform.system()} {platform.release()}",
         f"machine: {platform.machine()}",

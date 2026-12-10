@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-APP_PATH = ROOT_DIR / "dist" / "MangaCrisp.app"
+APP_PATH = ROOT_DIR / "dist" / "Yomisenpai.app"
 AUDIT_PATH = ROOT_DIR / "dist" / "distribution-audit.json"
 DEFAULT_VERSION = "0.7.1-beta"
 FORBIDDEN_ARCHIVE_TERMS = (
@@ -35,7 +35,7 @@ def sha256_file(path: Path) -> str:
 
 def check_audit(audit: dict) -> list[str]:
     failures: list[str] = []
-    if audit.get("bundle", {}).get("identifier") != "com.jydie5.mangacrisp":
+    if audit.get("bundle", {}).get("identifier") != "io.github.rudy0senpai.yomisenpai":
         failures.append("unexpected bundle identifier")
     if not audit.get("engine_bundled"):
         failures.append("Real-CUGAN is not bundled")
@@ -48,14 +48,14 @@ def check_audit(audit: dict) -> list[str]:
     if audit.get("missing_runtime_licenses"):
         failures.append("Python runtime dependency license files are missing")
     if not audit.get("has_project_license"):
-        failures.append("MangaCrisp license is missing")
+        failures.append("Yomisenpai license is missing")
     if audit.get("codesign", {}).get("returncode") != 0:
         failures.append("ad-hoc code-signature verification failed")
     return failures
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the unsigned Python-free MangaCrisp standalone ZIP.")
+    parser = argparse.ArgumentParser(description="Build the unsigned Python-free Yomisenpai standalone ZIP.")
     parser.add_argument("--version", default=DEFAULT_VERSION)
     parser.add_argument("--skip-build", action="store_true")
     args = parser.parse_args()
@@ -69,7 +69,7 @@ def main() -> None:
     if failures:
         raise SystemExit("standalone audit failed:\n- " + "\n- ".join(failures))
 
-    artifact = ROOT_DIR / "dist" / f"MangaCrisp-v{args.version}-macos-apple-silicon-standalone.zip"
+    artifact = ROOT_DIR / "dist" / f"Yomisenpai-v{args.version}-macos-apple-silicon-standalone.zip"
     checksum_path = artifact.with_suffix(artifact.suffix + ".sha256")
     artifact.unlink(missing_ok=True)
     run(["ditto", "-c", "-k", "--norsrc", "--keepParent", str(APP_PATH), str(artifact)])

@@ -81,7 +81,7 @@ def test_capture_window_opens_screen_recording_settings(qapp) -> None:
     window.open_permission_settings()
 
     assert backend.opened_permission_settings
-    assert "MangaCrisp" in window.status_label.text()
+    assert "Yomisenpai" in window.status_label.text()
     window.close()
 
 

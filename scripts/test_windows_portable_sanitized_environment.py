@@ -14,7 +14,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = (
     ROOT_DIR
     / "dist"
-    / f"MangaCrisp-{importlib.metadata.version('mangacrisp')}-windows-x64-portable-baseline.zip"
+    / f"Yomisenpai-{importlib.metadata.version('mangacrisp')}-windows-x64-portable-baseline.zip"
 )
 REMOVED_ENVIRONMENT_KEYS = {
     "CONDA_PREFIX",
@@ -75,8 +75,8 @@ def main() -> None:
     with TemporaryDirectory(prefix="mangacrisp-sanitized-environment-") as temporary:
         root = Path(temporary)
         safe_extract(archive_path, root)
-        app_dir = root / "MangaCrisp"
-        executable = app_dir / "MangaCrisp.exe"
+        app_dir = root / "Yomisenpai"
+        executable = app_dir / "Yomisenpai.exe"
         if not executable.is_file():
             raise SystemExit(f"portable ZIP is missing: {executable.name}")
         environment = sanitized_environment(root / "profile")

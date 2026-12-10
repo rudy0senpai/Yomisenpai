@@ -146,7 +146,7 @@ class ShortcutHelpDialogTests(unittest.TestCase):
         self.application.processEvents()
         self.assertFalse(self.dialog.isVisible())
 
-    def test_project_links_are_present_and_accessible(self) -> None:
+    def test_project_links_are_not_upstream_and_placeholder(self) -> None:
         visible_markup: list[str] = []
         link_capable = False
         for label in self.dialog.findChildren(QLabel):
@@ -165,9 +165,9 @@ class ShortcutHelpDialogTests(unittest.TestCase):
                 visible_markup.extend((button.text(), button.accessibleName()))
 
         markup = "\n".join(visible_markup)
-        self.assertIn(PROJECT_URL, markup)
-        self.assertIn(SUPPORT_URL, markup)
-        self.assertTrue(link_capable)
+        self.assertNotIn(PROJECT_URL, markup)
+        self.assertNotIn(SUPPORT_URL, markup)
+        self.assertIn("Support: TODO: owner decision", markup)
         self.assertTrue(
             self.dialog.close_button.accessibleName() or self.dialog.close_button.text()
         )

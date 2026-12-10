@@ -66,17 +66,17 @@ def test_basic_translation_switches_languages() -> None:
     assert tr("本棚から削除") == "本棚から削除"
 
 
-def test_help_dialog_contains_localized_project_links() -> None:
+def test_help_dialog_contains_credits_not_upstream_links() -> None:
     set_language("en")
     english = help_dialog_html("?: show help")
-    assert "Project links" in english
-    assert "https://github.com/jydie5/MangaCrisp" in english
-    assert "https://buymeacoffee.com/jydie5" in english
+    assert "Yomisenpai is built on MangaCrisp (MIT License)" in english
+    assert "https://github.com/jydie5/MangaCrisp" not in english
+    assert "https://buymeacoffee.com/jydie5" not in english
 
     set_language("ja")
     japanese = help_dialog_html("?: ヘルプ")
     assert "プロジェクト情報" in japanese
-    assert "開発を支援（任意）" in japanese
+    assert "Yomisenpai is built on MangaCrisp (MIT License)" in japanese
     set_language("en")
 
 

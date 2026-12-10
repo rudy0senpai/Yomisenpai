@@ -1,7 +1,7 @@
 #!/bin/sh
 # Validate a Linux release archive in a clean Ubuntu container.
 #
-# Usage: packaging/linux/validate-clean-ubuntu.sh dist/MangaCrisp-<version>-linux-x86_64.tar.gz [ubuntu:24.04]
+# Usage: packaging/linux/validate-clean-ubuntu.sh dist/Yomisenpai-<version>-linux-x86_64.tar.gz [ubuntu:24.04]
 #
 # Installs only the packages documented in INSTALL.linux.md, then checks the
 # installer, the packaged smoke test, opening a demo book, the bundled 7-Zip,
@@ -13,7 +13,7 @@ IMAGE=${2:-ubuntu:24.04}
 ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 
 docker run --rm \
-    -v "$ARCHIVE:/work/MangaCrisp.tar.gz:ro" \
+    -v "$ARCHIVE:/work/Yomisenpai.tar.gz:ro" \
     -v "$ROOT_DIR/demo:/demo:ro" \
     -v "$ROOT_DIR/assets/mangacrisp-app-icon.png:/work/in.png:ro" \
     "$IMAGE" sh -euc '
@@ -26,21 +26,21 @@ useradd -m tester
 su tester -s /bin/sh -c "
 set -eu
 cd ~
-tar xf /work/MangaCrisp.tar.gz
-MangaCrisp/install.sh
+tar xf /work/Yomisenpai.tar.gz
+Yomisenpai/install.sh
 export QT_QPA_PLATFORM=offscreen MANGACRISP_LANGUAGE=en
 ~/.local/bin/mangacrisp --smoke-test
 echo PASS: smoke test
 ~/.local/bin/mangacrisp \"/demo/Pepper-and-Carrot v01 The-Potion-of-Flight.zip\" --no-auto-prefetch --smoke-close-ms 3000
 echo PASS: reader
-~/.local/opt/MangaCrisp/tools/7zip/7zz i | grep -q Rar5
+~/.local/opt/Yomisenpai/tools/7zip/7zz i | grep -q Rar5
 echo PASS: 7-Zip RAR support
-cd ~/.local/opt/MangaCrisp/_internal/engines/realcugan-ncnn-vulkan
+cd ~/.local/opt/Yomisenpai/_internal/engines/realcugan-ncnn-vulkan
 ./realcugan-ncnn-vulkan -i /work/in.png -o /tmp/out.png -s 2 >/tmp/engine.log 2>&1
 test -s /tmp/out.png
 echo PASS: Real-CUGAN on CPU Vulkan
-~/.local/opt/MangaCrisp/uninstall.sh
-test ! -e ~/.local/opt/MangaCrisp
+~/.local/opt/Yomisenpai/uninstall.sh
+test ! -e ~/.local/opt/Yomisenpai
 echo PASS: uninstall
 "
 '

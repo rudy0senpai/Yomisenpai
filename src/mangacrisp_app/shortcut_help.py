@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from html import escape
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor, QPainter
@@ -17,7 +16,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from mangacrisp_app.branding import PROJECT_URL, SUPPORT_URL
 from mangacrisp_app.i18n import tr
 
 HELP_STYLE_SHEET = """
@@ -134,15 +132,13 @@ class ShortcutHelpDialog(QDialog):
         self.scroll.setWidget(rows)
         layout.addWidget(self.scroll, 1)
 
-        self.project_links = QLabel(self.card)
-        self.project_links.setWordWrap(True)
-        self.project_links.setText(
-            f'<a style="color:#66d9c4" href="{PROJECT_URL}">{escape(tr("ソースコード・不具合報告"))}</a>'
-            " &nbsp; · &nbsp; "
-            f'<a style="color:#66d9c4" href="{SUPPORT_URL}">{escape(tr("開発を支援（任意）"))}</a>'
+        self.project_links = QLabel(
+            "Project: Yomisenpai\n"
+            "Source/bug report: see Credits & Licenses\n"
+            "Support: TODO: owner decision",
+            self.card,
         )
-        self.project_links.setOpenExternalLinks(True)
-        self.project_links.setTextInteractionFlags(Qt.TextBrowserInteraction)
+        self.project_links.setWordWrap(True)
         layout.addWidget(self.project_links)
         hint = QLabel(tr("ペインの外をクリックして閉じる"), self.card)
         hint.setObjectName("helpHint")

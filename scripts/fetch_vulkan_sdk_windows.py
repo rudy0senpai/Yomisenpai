@@ -24,7 +24,7 @@ REQUIRED_FILES = (
 )
 DOWNLOAD_HEADERS = {
     "Accept": "application/octet-stream",
-    "User-Agent": "MangaCrisp/0.5 (+https://github.com/jydie5/MangaCrisp)",
+    "User-Agent": "Yomisenpai/0.5 (+https://github.com/jydie5/MangaCrisp)",
 }
 
 
@@ -72,7 +72,7 @@ def write_provenance(sdk_root: Path, installer: Path) -> Path:
         "install_mode": "copy_only",
         "copied_to_mangacrisp_distribution": False,
         "runtime_note": (
-            "The Vulkan loader is supplied by Windows GPU drivers; MangaCrisp "
+            "The Vulkan loader is supplied by Windows GPU drivers; Yomisenpai "
             "does not redistribute the SDK or its loader."
         ),
         "license_registry": "https://vulkan.lunarg.com/doc/sdk/latest/windows/release_notes.html",

@@ -183,7 +183,7 @@ def _invalid_output_reason(path: Path, expected_size: tuple[int, int] | None) ->
 
 
 def _append_reason(stdout: str, reason: str) -> str:
-    message = f"[MangaCrisp] {reason}"
+    message = f"[Yomisenpai] {reason}"
     return f"{stdout}\n{message}" if stdout else message
 
 

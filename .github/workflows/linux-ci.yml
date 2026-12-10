@@ -103,13 +103,13 @@ jobs:
       - name: Record checksum
         run: |
           cd dist
-          sha256sum MangaCrisp-*-linux-x86_64.tar.gz | tee SHA256SUMS.txt
+          sha256sum Yomisenpai-*-linux-x86_64.tar.gz | tee SHA256SUMS.txt
 
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: mangacrisp-linux-x86_64
           path: |
-            dist/MangaCrisp-*-linux-x86_64.tar.gz
+            dist/Yomisenpai-*-linux-x86_64.tar.gz
             dist/SHA256SUMS.txt
           retention-days: 14

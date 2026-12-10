@@ -17,12 +17,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from mangacrisp_app.archive_utils import discover_samples
-from mangacrisp_app.branding import (
-    APP_BUNDLE_IDENTIFIER,
-    APP_NAME,
-    PROJECT_URL,
-    SUPPORT_URL,
-)
+from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME
 from mangacrisp_app.correction_cache import DEFAULT_UPSCALE_DIR, CorrectionDiskCache
 from mangacrisp_app.correction_queue import CorrectionQueue
 from mangacrisp_app import resources
@@ -42,7 +37,7 @@ from mangacrisp_app.engine_utils import (
     run_realcugan,
 )
 from mangacrisp_app.i18n import initialize_language, tr
-from mangacrisp_app.library import Bookmark, migrate_legacy_application_state
+from mangacrisp_app.library import Bookmark
 from mangacrisp_app.page_provider import open_pages_for_viewer
 from mangacrisp_app.platform import prefers_reduced_motion
 from mangacrisp_app.quality_settings import (
@@ -220,8 +215,8 @@ def help_dialog_html(shortcuts_text: str) -> str:
     return (
         f"<p>{shortcuts}</p>"
         f"<hr><p><b>{escape(tr('プロジェクト情報'))}</b><br>"
-        f"<a href=\"{PROJECT_URL}\">{escape(tr('ソースコード・不具合報告'))}</a><br>"
-        f"<a href=\"{SUPPORT_URL}\">{escape(tr('開発を支援（任意）'))}</a></p>"
+        "Yomisenpai is built on MangaCrisp (MIT License)<br>"
+        "See About &gt; Credits &amp; Licenses for license notices.</p>"
     )
 
 
@@ -3558,12 +3553,11 @@ def main() -> None:
     if PYSIDE_IMPORT_ERROR is not None:
         raise SystemExit("PySide6 is required: python3 -m pip install PySide6") from PYSIDE_IMPORT_ERROR
     args = parse_args(sys.argv)
-    if not args.smoke_test:
-        migrate_legacy_application_state()
-        remove_legacy_display_cache()
     initialize_language(DEFAULT_QUALITY_SETTINGS_PATH)
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    app.setOrganizationName("Yomisenpai")
+    app.setApplicationDisplayName("Yomisenpai")
     resources.apply_typography(app)
     app.setWindowIcon(resources.app_icon())
     # Wayland compositors and XDG portals identify the app by its .desktop ID.
@@ -3581,7 +3575,7 @@ def main() -> None:
 
             # A frozen build can start normally even when its sample pages were omitted.
             quality_demo_pages()
-            with TemporaryDirectory(prefix="mangacrisp-smoke-") as temporary_directory:
+            with TemporaryDirectory(prefix="yomisenpai-smoke-") as temporary_directory:
                 paths = LibraryPaths.for_base_dir(Path(temporary_directory))
                 save_library_settings(paths, library_dir_confirmed=True)
                 window = BookshelfWindow(LibraryService.open(paths))

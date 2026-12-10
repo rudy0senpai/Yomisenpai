@@ -3,8 +3,8 @@ from __future__ import annotations
 from mangacrisp_app.platform import application_directories
 
 
-APP_NAME = "MangaCrisp"
-APP_BUNDLE_IDENTIFIER = "com.jydie5.mangacrisp"
+APP_NAME = "Yomisenpai"
+APP_BUNDLE_IDENTIFIER = "io.github.rudy0senpai.yomisenpai"
 PROJECT_URL = "https://github.com/jydie5/MangaCrisp"
 SUPPORT_URL = "https://buymeacoffee.com/jydie5"
 

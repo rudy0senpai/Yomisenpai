@@ -43,7 +43,7 @@ def export_records(parent: QWidget, library: LibraryService) -> bool:
     filename, _filter = QFileDialog.getSaveFileName(
         parent,
         tr("読書記録を書き出す"),
-        "MangaCrisp-reading-records.mangacrisp.json",
+        "Yomisenpai-reading-records.yomisenpai.json",
         tr("読書記録 (*.json)"),
     )
     if not filename:
@@ -51,7 +51,7 @@ def export_records(parent: QWidget, library: LibraryService) -> bool:
     selected_destination = Path(filename)
     destination = selected_destination
     if not destination.suffix:
-        destination = destination.with_suffix(".mangacrisp.json")
+        destination = destination.with_suffix(".yomisenpai.json")
     try:
         # The native picker only confirmed its selected path, not our appended suffix.
         if destination != selected_destination and destination.exists():

@@ -59,9 +59,9 @@ def test_7zip_verification_requires_pinned_files(tmp_path: Path, monkeypatch: py
 
 
 def make_fake_build(root: Path) -> Path:
-    app = root / "MangaCrisp"
+    app = root / "Yomisenpai"
     (app / "share").mkdir(parents=True)
-    executable = app / "MangaCrisp"
+    executable = app / "Yomisenpai"
     executable.write_text("#!/bin/sh\n", encoding="utf-8")
     executable.chmod(0o755)
     shutil.copy2(DESKTOP_FILE, app / "share" / DESKTOP_FILE.name)
@@ -82,20 +82,20 @@ def test_install_and_uninstall_for_current_user(tmp_path: Path) -> None:
 
     subprocess.run(["sh", str(app / "install.sh")], env=environment, check=True, capture_output=True)
 
-    installed = home / ".local" / "opt" / "MangaCrisp"
+    installed = home / ".local" / "opt" / "Yomisenpai"
     desktop = home / ".local" / "share" / "applications" / f"{APP_BUNDLE_IDENTIFIER}.desktop"
-    assert (installed / "MangaCrisp").is_file()
-    assert f'Exec="{installed}/MangaCrisp" %f' in desktop.read_text(encoding="utf-8")
-    assert (home / ".local" / "bin" / "mangacrisp").resolve() == (installed / "MangaCrisp").resolve()
+    assert (installed / "Yomisenpai").is_file()
+    assert f'Exec="{installed}/Yomisenpai" %f' in desktop.read_text(encoding="utf-8")
+    assert (home / ".local" / "bin" / "yomisenpai").resolve() == (installed / "Yomisenpai").resolve()
     assert (
         home / ".local" / "share" / "icons" / "hicolor" / "512x512" / "apps" / f"{APP_BUNDLE_IDENTIFIER}.png"
     ).is_file()
 
-    library = home / "MangaCrisp Library"
+    library = home / "Yomisenpai Library"
     library.mkdir()
     subprocess.run(["sh", str(installed / "uninstall.sh")], env=environment, check=True, capture_output=True)
 
     assert not installed.exists()
     assert not desktop.exists()
-    assert not (home / ".local" / "bin" / "mangacrisp").exists()
+    assert not (home / ".local" / "bin" / "yomisenpai").exists()
     assert library.is_dir()

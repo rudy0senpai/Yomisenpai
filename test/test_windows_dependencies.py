@@ -156,7 +156,7 @@ def test_vulkan_download_uses_cdn_compatible_headers(
 
     request = captured["request"]
     assert request.get_header("Accept") == "application/octet-stream"
-    assert request.get_header("User-agent").startswith("MangaCrisp/")
+    assert request.get_header("User-agent").startswith("Yomisenpai/")
     assert destination.read_bytes() == payload
 
 

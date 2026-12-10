@@ -58,7 +58,7 @@ jobs:
 
       - name: Smoke-test packaged application
         run: |
-          "dist/MangaCrisp.app/Contents/MacOS/MangaCrisp" --smoke-test
+          "dist/Yomisenpai.app/Contents/MacOS/Yomisenpai" --smoke-test
           pdf_path="$RUNNER_TEMP/mangacrisp-color-smoke.pdf"
           PDF_PATH="$pdf_path" uv run python - <<'PY'
           import os
@@ -72,7 +72,7 @@ jobs:
               append_images=[Image.new("RGB", (240, 360), (20, 50, 220))],
           )
           PY
-          "dist/MangaCrisp.app/Contents/MacOS/MangaCrisp" \
+          "dist/Yomisenpai.app/Contents/MacOS/Yomisenpai" \
             "$pdf_path" \
             --no-auto-prefetch \
             --smoke-close-ms 1000

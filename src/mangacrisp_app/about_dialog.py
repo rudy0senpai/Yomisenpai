@@ -4,7 +4,7 @@ from __future__ import annotations
 import importlib.metadata
 from typing import Any
 
-from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME, PROJECT_URL, SUPPORT_URL
+from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME
 from mangacrisp_app.resources import app_icon
 
 try:
@@ -13,14 +13,14 @@ try:
     from PySide6.QtWidgets import (
         QDialog,
         QDialogButtonBox,
-        QHBoxLayout,
         QLabel,
+        QPushButton,
         QVBoxLayout,
     )
 except ImportError:  # pragma: no cover - the app requires Qt
     Qt = None  # type: ignore[assignment]
     QIcon = QPixmap = None  # type: ignore[assignment]
-    QDialog = QDialogButtonBox = QHBoxLayout = QLabel = QVBoxLayout = object
+    QDialog = QDialogButtonBox = QLabel = QPushButton = QVBoxLayout = object
 
 
 def app_version() -> str:
@@ -54,8 +54,8 @@ class AboutDialog(QDialog):
         layout.addWidget(title)
         layout.addWidget(QLabel(f"Version {app_version()}", self))
         layout.addWidget(QLabel(f"Identifier: {APP_BUNDLE_IDENTIFIER}", self))
-        layout.addWidget(QLabel(f"Project: {PROJECT_URL}", self))
-        layout.addWidget(QLabel(f"Support: {SUPPORT_URL}", self))
+        layout.addWidget(QLabel("Project: Yomisenpai", self))
+        layout.addWidget(QLabel("Support: TODO: Yomisenpai support page", self))
         layout.addWidget(
             QLabel(
                 "Yomisenpai is an anime-themed reading application for manga, manhwa, "
@@ -70,6 +70,15 @@ class AboutDialog(QDialog):
             )
         )
 
+        credits_button = QPushButton("Credits & Licenses", self)
+        credits_button.clicked.connect(self.show_credits)
+        layout.addWidget(credits_button)
+
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok, parent=self)
         buttons.accepted.connect(self.accept)
         layout.addWidget(buttons)
+
+    def show_credits(self) -> None:
+        from mangacrisp_app.credits_dialog import CreditsDialog
+
+        CreditsDialog(self).exec()

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-APP_DIR = ROOT_DIR / "dist" / "MangaCrisp"
+APP_DIR = ROOT_DIR / "dist" / "Yomisenpai"
 AUDIT_PATH = ROOT_DIR / "dist" / "windows-distribution-audit.json"
 MANIFEST_PATH = ROOT_DIR / "dist" / "windows-portable-manifest.json"
 ALLOWED_PREVIEW_BLOCKERS = {
@@ -42,7 +42,7 @@ def create_archive(artifact: Path) -> None:
     ) as archive:
         for path in sorted(APP_DIR.rglob("*")):
             if path.is_file():
-                archive.write(path, Path("MangaCrisp") / path.relative_to(APP_DIR))
+                archive.write(path, Path("Yomisenpai") / path.relative_to(APP_DIR))
 
 
 def validate_archive(artifact: Path) -> dict[str, object]:
@@ -100,7 +100,7 @@ def validate_preview_blockers(audit: dict[str, object]) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Create the audited Windows x64 MangaCrisp portable ZIP."
+        description="Create the audited Windows x64 Yomisenpai portable ZIP."
     )
     parser.add_argument(
         "--version",
@@ -150,7 +150,7 @@ def main() -> None:
     artifact = (
         ROOT_DIR
         / "dist"
-        / f"MangaCrisp-{args.version}-windows-x64-portable{suffix}.zip"
+        / f"Yomisenpai-{args.version}-windows-x64-portable{suffix}.zip"
     )
     if args.development_preview and release_ready:
         print(

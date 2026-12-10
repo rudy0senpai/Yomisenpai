@@ -63,7 +63,7 @@ def download_verified(url: str, destination: Path, expected_sha256: str) -> Path
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".part")
     temporary.unlink(missing_ok=True)
-    request = urllib.request.Request(url, headers={"User-Agent": "MangaCrisp-build"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Yomisenpai-build"})
     with urllib.request.urlopen(request, timeout=120) as response, temporary.open("wb") as output:
         shutil.copyfileobj(response, output)
     actual = sha256_file(temporary)

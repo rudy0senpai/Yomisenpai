@@ -147,7 +147,7 @@ def test_extensionless_export_confirms_existing_effective_destination(
 ):
     library, _book, _backup = saved_records
     selected = tmp_path / "existing-records"
-    destination = selected.with_suffix(".mangacrisp.json")
+    destination = selected.with_suffix(".yomisenpai.json")
     previous = b"previous backup must survive cancellation"
     destination.write_bytes(previous)
     parent = QWidget()
@@ -185,6 +185,6 @@ def test_extensionless_export_uses_json_suffix_when_destination_is_new(
     messages = []
     monkeypatch.setattr(QMessageBox, "exec", lambda message: messages.append(message) or QMessageBox.Ok)
     assert dialogs.export_records(parent, library)
-    assert dialogs.load_reading_backup(selected.with_suffix(".mangacrisp.json")).books
+    assert dialogs.load_reading_backup(selected.with_suffix(".yomisenpai.json")).books
     assert len(messages) == 1
     parent.close()

@@ -23,15 +23,15 @@ from PIL import Image
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 ENTRYPOINT = ROOT_DIR / "src" / "mangacrisp_app" / "main.py"
-APP_ID = "com.jydie5.mangacrisp"
+APP_ID = "io.github.rudy0senpai.yomisenpai"
 APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 PACKAGING_DIR = ROOT_DIR / "packaging" / "linux"
 BUILD_DIR = ROOT_DIR / "build" / "linux"
 VENDOR_DIR = ROOT_DIR / "build" / "vendor"
 LICENSES_DIR = BUILD_DIR / "licenses"
 DIST_DIR = ROOT_DIR / "dist"
-DIST_APP = DIST_DIR / "MangaCrisp"
-DIST_EXECUTABLE = DIST_APP / "MangaCrisp"
+DIST_APP = DIST_DIR / "Yomisenpai"
+DIST_EXECUTABLE = DIST_APP / "Yomisenpai"
 ICON_SIZES = (16, 24, 32, 48, 64, 128, 256, 512, 1024)
 RUNTIME_DISTRIBUTIONS = (
     "PyInstaller",
@@ -69,7 +69,7 @@ def project_version() -> str:
 
 
 def archive_path() -> Path:
-    return DIST_DIR / f"MangaCrisp-{project_version()}-linux-x86_64.tar.gz"
+    return DIST_DIR / f"Yomisenpai-{project_version()}-linux-x86_64.tar.gz"
 
 
 def copy_distribution_licenses(destination: Path) -> int:
@@ -120,25 +120,36 @@ def copy_python_license(destination: Path) -> Path:
 def write_qt_source_notice(destination: Path) -> None:
     pyside_version = importlib.metadata.version("PySide6")
     (destination / "Qt-PySide6-source-and-relinking.txt").write_text(
-        "MangaCrisp uses PySide6 and Qt under the LGPL v3 option.\n\n"
+        "Yomisenpai uses PySide6 and Qt under the LGPL v3 option.\n\n"
         f"Bundled PySide6 version: {pyside_version}\n"
         f"PySide6 source: https://github.com/qtproject/pyside-pyside-setup/tree/v{pyside_version}\n"
         f"Qt source: https://github.com/qt/qtbase/tree/v{pyside_version}\n"
-        "MangaCrisp application source: https://github.com/jydie5/MangaCrisp\n\n"
+        "Upstream application source (license provenance): https://github.com/jydie5/MangaCrisp\n\n"
         "The dynamically linked Qt libraries are stored under:\n"
-        "MangaCrisp/_internal/PySide6/Qt/lib/\n\n"
+        "Yomisenpai/_internal/PySide6/Qt/lib/\n\n"
         "Compatible Qt/PySide6 shared libraries may be replaced for relinking.\n"
         f"The complete LGPL v3 text is included as {QT_LICENSE_NAME}.\n",
         encoding="utf-8",
     )
 
 
+
+def copy_asset_credits(licenses_dir: Path) -> None:
+    for source, name in (
+        (ROOT_DIR / "demo" / "ATTRIBUTION.md", "DEMO_ATTRIBUTION.md"),
+        (ROOT_DIR / "docs" / "audit" / "ASSET_LICENSE_EVIDENCE.md", "ASSET_LICENSE_EVIDENCE.md"),
+        (ROOT_DIR / "ASSET_PROVENANCE.md", "ASSET_PROVENANCE.md"),
+    ):
+        if source.is_file():
+            shutil.copy2(source, licenses_dir / name)
+
 def prepare_license_files(archive_tool_dir: Path | None, engine_dir: Path | None) -> Path:
     shutil.rmtree(LICENSES_DIR, ignore_errors=True)
     LICENSES_DIR.mkdir(parents=True)
-    shutil.copy2(ROOT_DIR / "LICENSE", LICENSES_DIR / "MangaCrisp-MIT.txt")
+    shutil.copy2(ROOT_DIR / "LICENSE", LICENSES_DIR / "LICENSE-MangaCrisp.txt")
     shutil.copy2(ROOT_DIR / "THIRD_PARTY_NOTICES.md", LICENSES_DIR / "THIRD_PARTY_NOTICES.md")
     copy_distribution_licenses(LICENSES_DIR)
+    copy_asset_credits(LICENSES_DIR)
     copy_python_license(LICENSES_DIR)
     write_qt_source_notice(LICENSES_DIR)
     download_verified(QT_LICENSE_URL, LICENSES_DIR / QT_LICENSE_NAME, QT_LICENSE_SHA256)
@@ -162,7 +173,7 @@ def prepare_license_files(archive_tool_dir: Path | None, engine_dir: Path | None
         else "Real-CUGAN is omitted from this diagnostic build.\n"
     )
     (LICENSES_DIR / "README.txt").write_text(
-        "MangaCrisp third-party notices for the Linux x86_64 build.\n\n"
+        "Yomisenpai third-party notices for the Linux x86_64 build.\n\n"
         "Keep every file in this directory with redistributed builds.\n"
         f"{archive_summary}{engine_summary}",
         encoding="utf-8",
@@ -198,7 +209,7 @@ def copy_public_files(licenses_dir: Path, archive_tool_dir: Path | None, engine_
 
 
 def smoke_test(executable: Path) -> None:
-    with TemporaryDirectory(prefix="mangacrisp-linux-build-") as temporary:
+    with TemporaryDirectory(prefix="yomisenpai-linux-build-") as temporary:
         home = Path(temporary)
         environment = os.environ.copy()
         environment.update(
@@ -223,12 +234,12 @@ def create_archive() -> Path:
         return info
 
     with tarfile.open(target, "w:gz") as archive:
-        archive.add(DIST_APP, arcname="MangaCrisp", filter=normalize)
+        archive.add(DIST_APP, arcname="Yomisenpai", filter=normalize)
     return target
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the Linux x86_64 MangaCrisp one-folder application.")
+    parser = argparse.ArgumentParser(description="Build the Linux x86_64 Yomisenpai one-folder application.")
     parser.add_argument("--skip-smoke-test", action="store_true")
     parser.add_argument("--without-archive-tool", action="store_true", help="omit the pinned 7-Zip backend")
     parser.add_argument("--without-engine", action="store_true", help="omit Real-CUGAN from a diagnostic build")
@@ -258,7 +269,7 @@ def main() -> None:
         "--onedir",
         "--noupx",
         "--name",
-        "MangaCrisp",
+        "Yomisenpai",
         "--paths",
         str(ROOT_DIR / "src"),
         "--distpath",

@@ -15,8 +15,8 @@ from windows_release_validation import audit_release_validation
 from mangacrisp_app.platform import subprocess_window_kwargs
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-APP_DIR = ROOT_DIR / "dist" / "MangaCrisp"
-APP_EXE = APP_DIR / "MangaCrisp.exe"
+APP_DIR = ROOT_DIR / "dist" / "Yomisenpai"
+APP_EXE = APP_DIR / "Yomisenpai.exe"
 REPORT_PATH = ROOT_DIR / "dist" / "windows-distribution-audit.json"
 ENGINE_DIR = APP_DIR / "_internal" / "engines" / "realcugan-ncnn-vulkan"
 ENGINE_EXE = ENGINE_DIR / "realcugan-ncnn-vulkan.exe"
@@ -52,7 +52,7 @@ REQUIRED_PUBLIC_FILES = {
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "licenses/README.txt",
-    "licenses/MangaCrisp-MIT.txt",
+    "licenses/LICENSE-MangaCrisp.txt",
     "licenses/7-Zip-License.txt",
     "licenses/7-Zip-readme.txt",
     "licenses/7zip-provenance.json",
@@ -393,7 +393,7 @@ def text_path_leaks(files: list[Path]) -> list[str]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Audit the Windows x64 MangaCrisp one-folder distribution."
+        description="Audit the Windows x64 Yomisenpai one-folder distribution."
     )
     parser.add_argument(
         "--require-engine",
@@ -449,9 +449,9 @@ def main() -> None:
 
     failures: list[str] = []
     if machine != pefile.MACHINE_TYPE["IMAGE_FILE_MACHINE_AMD64"]:
-        failures.append(f"MangaCrisp.exe is not AMD64: machine=0x{machine:04x}")
+        failures.append(f"Yomisenpai.exe is not AMD64: machine=0x{machine:04x}")
     if subsystem != pefile.SUBSYSTEM_TYPE["IMAGE_SUBSYSTEM_WINDOWS_GUI"]:
-        failures.append(f"MangaCrisp.exe is not a GUI subsystem binary: {subsystem}")
+        failures.append(f"Yomisenpai.exe is not a GUI subsystem binary: {subsystem}")
     if missing_public_files:
         failures.append("public files are missing")
     if missing_runtime_files:
