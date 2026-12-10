@@ -112,7 +112,31 @@ def default_preferences() -> dict[str, Any]:
         "ambience": {"enabled": False, "volume": 40, "muted": False},
         "textures": {"enabled": False},
         "motion": {"reduce_motion": False, "visual_effects": True},
+        "appearance": {
+            "accent": None,
+            "glass_opacity": 0.62,
+            "blur": 14.0,
+            "background_dim": 0.55,
+            "animation_intensity": 1.0,
+            "reading_font_size": 19,
+        },
     }
+
+
+def _clamp_number(value: Any, low: float, high: float, default: float) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return default
+    return max(low, min(high, number))
+
+
+def _clamp_int(value: Any, low: int, high: int, default: int) -> int:
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(low, min(high, number))
 
 
 def _clamp_volume(value: Any, default: int) -> int:
@@ -174,6 +198,29 @@ def normalize_preferences(value: Any) -> dict[str, Any]:
     result["motion"] = {
         "reduce_motion": _boolean(motion.get("reduce_motion"), False),
         "visual_effects": _boolean(motion.get("visual_effects"), True),
+    }
+
+    appearance = value.get("appearance")
+    if not isinstance(appearance, dict):
+        appearance = {}
+    accent = appearance.get("accent")
+    result["appearance"] = {
+        "accent": accent
+        if isinstance(accent, str) and len(accent) == 7 and accent.startswith("#")
+        else None,
+        "glass_opacity": _clamp_number(
+            appearance.get("glass_opacity"), 0.0, 1.0, 0.62
+        ),
+        "blur": _clamp_number(appearance.get("blur"), 0.0, 40.0, 14.0),
+        "background_dim": _clamp_number(
+            appearance.get("background_dim"), 0.0, 0.8, 0.55
+        ),
+        "animation_intensity": _clamp_number(
+            appearance.get("animation_intensity"), 0.0, 1.0, 1.0
+        ),
+        "reading_font_size": _clamp_int(
+            appearance.get("reading_font_size"), 12, 32, 19
+        ),
     }
     return result
 

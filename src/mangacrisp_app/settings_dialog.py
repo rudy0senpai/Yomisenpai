@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-from mangacrisp_app import resources
+from mangacrisp_app import resources, theme_engine
 from mangacrisp_app.preferences import (
     SOUND_CATEGORIES,
     THEME_CHOICES,
@@ -17,23 +17,28 @@ from mangacrisp_app.preferences import (
 
 try:
     from PySide6.QtCore import Qt
-    from PySide6.QtGui import QIcon
+    from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import (
         QCheckBox,
         QComboBox,
+        QColorDialog,
         QDialog,
         QDialogButtonBox,
+        QFileDialog,
         QFormLayout,
         QHBoxLayout,
         QLabel,
+        QMessageBox,
         QPushButton,
         QSlider,
+        QSpinBox,
         QTabWidget,
         QVBoxLayout,
         QWidget,
     )
 except ImportError:  # pragma: no cover - the app requires Qt
     Qt = None  # type: ignore[assignment]
+    QColor = QColorDialog = QFileDialog = QMessageBox = QSpinBox = object  # type: ignore[assignment]
     QIcon = None  # type: ignore[assignment]
     QCheckBox = QComboBox = QDialog = QDialogButtonBox = QFormLayout = QHBoxLayout = None
     QLabel = QPushButton = QSlider = QTabWidget = QVBoxLayout = QWidget = object
@@ -61,7 +66,7 @@ class SettingsDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("Yomisenpai Settings")
-        self.setMinimumSize(560, 560)
+        self.setMinimumSize(640, 760)
         self.settings_path = settings_path
         self.on_applied = on_applied
         self.preferences = normalize_preferences(preferences or default_preferences())
@@ -86,6 +91,9 @@ class SettingsDialog(QDialog):
         icon = resources.app_icon()
         if isinstance(icon, QIcon):
             self.setWindowIcon(icon)
+        from mangacrisp_app.theme import apply_dialog_theme
+
+        apply_dialog_theme(self, self.preferences)
 
     def _build_sound_tab(self, tabs: QTabWidget) -> None:
         page = QWidget()
@@ -169,9 +177,106 @@ class SettingsDialog(QDialog):
 
         self.theme_appearance = QComboBox(page)
         self.theme_appearance.addItems(THEME_CHOICES)
+        for user_theme in theme_engine.list_user_themes(
+            theme_engine.default_user_theme_dir()
+        ):
+            if user_theme.name not in THEME_CHOICES:
+                self.theme_appearance.addItem(user_theme.name)
         self.theme_appearance.setCurrentText(self.preferences.get("theme", "Celestial Library"))
         layout.addWidget(QLabel("Theme", page))
         layout.addWidget(self.theme_appearance)
+        self.theme_appearance.currentTextChanged.connect(self._on_theme_changed)
+
+        self.accent_hex = str(
+            (self.preferences.get("appearance") or {}).get("accent") or ""
+        ).upper()
+        if not self.accent_hex:
+            try:
+                self.accent_hex = theme_engine.resolve_theme(
+                    self.theme_appearance.currentText(),
+                    theme_engine.default_user_theme_dir(),
+                ).color("accent")
+            except theme_engine.ThemeError:
+                self.accent_hex = "#A78BFA"
+        self.accent_hex = self.accent_hex.upper()
+        self.accent_button = QPushButton("Choose accent color", page)
+        self.accent_button.clicked.connect(self._pick_accent)
+        layout.addWidget(self.accent_button)
+
+        self.glass_slider = QSlider(Qt.Orientation.Horizontal, page)
+        self.glass_slider.setRange(0, 100)
+        self.glass_slider.setValue(
+            int(round(float(self.preferences["appearance"]["glass_opacity"]) * 100))
+        )
+        self.glass_slider_label = QLabel("", page)
+        glass_row = QHBoxLayout()
+        glass_row.addWidget(QLabel("Glass opacity", page))
+        glass_row.addWidget(self.glass_slider, 1)
+        glass_row.addWidget(self.glass_slider_label)
+        layout.addLayout(glass_row)
+
+        self.blur_slider = QSlider(Qt.Orientation.Horizontal, page)
+        self.blur_slider.setRange(0, 40)
+        self.blur_slider.setValue(int(float(self.preferences["appearance"]["blur"])))
+        self.blur_label = QLabel("", page)
+        blur_row = QHBoxLayout()
+        blur_row.addWidget(QLabel("Blur (px)", page))
+        blur_row.addWidget(self.blur_slider, 1)
+        blur_row.addWidget(self.blur_label)
+        layout.addLayout(blur_row)
+
+        self.dim_slider = QSlider(Qt.Orientation.Horizontal, page)
+        self.dim_slider.setRange(0, 80)
+        self.dim_slider.setValue(
+            int(round(float(self.preferences["appearance"]["background_dim"]) * 100))
+        )
+        self.dim_label = QLabel("", page)
+        dim_row = QHBoxLayout()
+        dim_row.addWidget(QLabel("Background dim", page))
+        dim_row.addWidget(self.dim_slider, 1)
+        dim_row.addWidget(self.dim_label)
+        layout.addLayout(dim_row)
+
+        self.animation_slider = QSlider(Qt.Orientation.Horizontal, page)
+        self.animation_slider.setRange(0, 100)
+        self.animation_slider.setValue(
+            int(round(float(self.preferences["appearance"]["animation_intensity"]) * 100))
+        )
+        self.animation_label = QLabel("", page)
+        animation_row = QHBoxLayout()
+        animation_row.addWidget(QLabel("Animation intensity (0 = off)", page))
+        animation_row.addWidget(self.animation_slider, 1)
+        animation_row.addWidget(self.animation_label)
+        layout.addLayout(animation_row)
+
+        self.font_size_spin = QSpinBox(page)
+        self.font_size_spin.setRange(12, 32)
+        self.font_size_spin.setValue(int(self.preferences["appearance"]["reading_font_size"]))
+        font_row = QHBoxLayout()
+        font_row.addWidget(QLabel("Reading font size", page))
+        font_row.addWidget(self.font_size_spin)
+        layout.addLayout(font_row)
+
+        self.glass_slider.valueChanged.connect(self._update_appearance_labels)
+        self.blur_slider.valueChanged.connect(self._update_appearance_labels)
+        self.dim_slider.valueChanged.connect(self._update_appearance_labels)
+        self.animation_slider.valueChanged.connect(self._update_appearance_labels)
+        self.font_size_spin.valueChanged.connect(self._update_appearance_labels)
+        self._update_appearance_labels()
+        self._update_accent_button()
+
+        theme_row = QHBoxLayout()
+        import_button = QPushButton("Import theme", page)
+        export_button = QPushButton("Export theme", page)
+        import_button.clicked.connect(self._import_theme)
+        export_button.clicked.connect(self._export_theme)
+        theme_row.addWidget(import_button)
+        theme_row.addWidget(export_button)
+        layout.addLayout(theme_row)
+
+        self.appearance_status = QLabel("", page)
+        self.appearance_status.setWordWrap(True)
+        layout.addWidget(self.appearance_status)
 
         self.textures_enabled = QCheckBox("Use ambient textures (optional)", page)
         self.textures_enabled.setChecked(bool(self.preferences["textures"]["enabled"]))
@@ -195,6 +300,84 @@ class SettingsDialog(QDialog):
 
         layout.addStretch(1)
         tabs.addTab(page, "Appearance")
+
+    def _on_theme_changed(self, theme: str) -> None:
+        try:
+            resolved = theme_engine.resolve_theme(
+                theme, theme_engine.default_user_theme_dir()
+            )
+        except theme_engine.ThemeError:
+            return
+        self.accent_hex = resolved.color("accent")
+        self._update_accent_button()
+
+    def _update_accent_button(self) -> None:
+        self.accent_button.setProperty("accent", self.accent_hex)
+        self.accent_button.setStyleSheet(
+            f"background: {self.accent_hex}; color: #100D1B; border: 1px solid #6D5A9E;"
+        )
+
+    def _pick_accent(self) -> None:
+        color = QColorDialog.getColor(QColor(self.accent_hex), self, "Accent color")
+        if color.isValid() and color.name():
+            self.accent_hex = color.name().upper()
+            self._update_accent_button()
+
+    def _update_appearance_labels(self) -> None:
+        self.glass_slider_label.setText(f"{self.glass_slider.value()}%")
+        self.blur_label.setText(f"{self.blur_slider.value()} px")
+        self.dim_label.setText(f"{self.dim_slider.value()}%")
+        if self.animation_slider.value() == 0:
+            self.animation_label.setText("0% (off)")
+        else:
+            self.animation_label.setText(f"{self.animation_slider.value()}%")
+        self.font_size_spin.setToolTip(f"{self.font_size_spin.value()} pt")
+
+    def _import_theme(self) -> None:
+        selected, _ = QFileDialog.getOpenFileName(
+            self,
+            "Import theme",
+            str(theme_engine.default_user_theme_dir()),
+            "Theme JSON (*.json);;All files (*)",
+        )
+        if not selected:
+            return
+        try:
+            theme = theme_engine.import_theme(
+                selected, theme_engine.default_user_theme_dir()
+            )
+        except theme_engine.ThemeError as exc:
+            QMessageBox.critical(self, "Import theme", str(exc))
+            return
+        if theme.name not in self.theme_appearance.findItems(theme.name, Qt.MatchFlag.MatchExactly):
+            self.theme_appearance.addItem(theme.name)
+        self.theme_appearance.setCurrentText(theme.name)
+        self.appearance_status.setText(f"Imported theme: {theme.name}")
+
+    def _export_theme(self) -> None:
+        try:
+            theme = theme_engine.resolve_theme(
+                self.theme_appearance.currentText(),
+                theme_engine.default_user_theme_dir(),
+            )
+        except theme_engine.ThemeError as exc:
+            QMessageBox.critical(self, "Export theme", str(exc))
+            return
+        default_path = theme_engine.default_user_theme_dir() / f"{theme.name}.json"
+        selected, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export theme",
+            str(default_path),
+            "Theme JSON (*.json)",
+        )
+        if not selected:
+            return
+        try:
+            theme_engine.export_theme(theme, selected)
+        except (OSError, theme_engine.ThemeError) as exc:
+            QMessageBox.critical(self, "Export theme", str(exc))
+            return
+        self.appearance_status.setText(f"Exported theme: {theme.name}")
 
     def _update_ambience_note(self, theme: str) -> None:
         profile = THEME_PROFILES.get(theme, {})
@@ -222,6 +405,13 @@ class SettingsDialog(QDialog):
         preferences["textures"]["enabled"] = self.textures_enabled.isChecked()
         preferences["motion"]["reduce_motion"] = self.reduce_motion.isChecked()
         preferences["motion"]["visual_effects"] = self.visual_effects.isChecked()
+        appearance = preferences["appearance"]
+        appearance["accent"] = self.accent_hex
+        appearance["glass_opacity"] = self.glass_slider.value() / 100
+        appearance["blur"] = float(self.blur_slider.value())
+        appearance["background_dim"] = self.dim_slider.value() / 100
+        appearance["animation_intensity"] = self.animation_slider.value() / 100
+        appearance["reading_font_size"] = self.font_size_spin.value()
         return normalize_preferences(preferences)
 
     def _check_assets(self) -> None:

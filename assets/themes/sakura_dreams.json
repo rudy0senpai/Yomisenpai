@@ -1,0 +1,18 @@
+{
+  "name": "Sakura Dreams",
+  "tokens": {
+    "void": "#171020",
+    "mid": "#241A2E",
+    "royal": "#3B2745",
+    "violet": "#D98FB5",
+    "gold": "#F2D6D8",
+    "text": "#F7ECF1",
+    "text-secondary": "#BDA3B2",
+    "surface": "#241A2E",
+    "border": "#6D4B63",
+    "accent": "#D98FB5",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

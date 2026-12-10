@@ -1,0 +1,18 @@
+{
+  "name": "Light",
+  "tokens": {
+    "void": "#F4EFE6",
+    "mid": "#E8E0D4",
+    "royal": "#CFC4E6",
+    "violet": "#5B4B8A",
+    "gold": "#8A6B2C",
+    "text": "#2B2438",
+    "text-secondary": "#5A5468",
+    "surface": "#F4EFE6",
+    "border": "#B9AEBE",
+    "accent": "#5B4B8A",
+    "glass_opacity": 0.92,
+    "blur": 10,
+    "background_dim": 0.35
+  }
+}

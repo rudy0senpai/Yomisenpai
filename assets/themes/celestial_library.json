@@ -1,0 +1,18 @@
+{
+  "name": "Celestial Library",
+  "tokens": {
+    "void": "#100D1B",
+    "mid": "#1D1830",
+    "royal": "#34254C",
+    "violet": "#A78BFA",
+    "gold": "#E5C47B",
+    "text": "#EAE5F3",
+    "text-secondary": "#8990AA",
+    "surface": "#1D1830",
+    "border": "#6D5A9E",
+    "accent": "#A78BFA",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

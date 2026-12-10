@@ -1,0 +1,18 @@
+{
+  "name": "Traditional",
+  "tokens": {
+    "void": "#17130E",
+    "mid": "#241E15",
+    "royal": "#3A2E1D",
+    "violet": "#C9A96A",
+    "gold": "#E0C08A",
+    "text": "#F4ECDD",
+    "text-secondary": "#B9AB93",
+    "surface": "#241E15",
+    "border": "#5D4B32",
+    "accent": "#C9A96A",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

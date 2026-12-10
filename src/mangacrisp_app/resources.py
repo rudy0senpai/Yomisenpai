@@ -30,6 +30,7 @@ _ICON_FILES = {
 _SOUND_DIR = ASSET_ROOT / "audio" / "interface"
 _AMBIENCE_DIR = ASSET_ROOT / "audio" / "ambience"
 _TEXTURE_DIR = ASSET_ROOT / "textures"
+_THEME_DIR = ASSET_ROOT / "themes"
 
 _LOGGED: set[str] = set()
 
@@ -61,6 +62,10 @@ def ambience_root() -> Path:
 
 def texture_root() -> Path:
     return _TEXTURE_DIR
+
+
+def theme_root() -> Path:
+    return _THEME_DIR
 
 
 def icon(name: str) -> Path:

@@ -291,6 +291,8 @@ def main() -> None:
         "--add-data",
         f"{ROOT_DIR / 'assets/audio'}:assets/audio",
         "--add-data",
+        f"{ROOT_DIR / 'assets/themes'}:assets/themes",
+        "--add-data",
         f"{ROOT_DIR / 'assets/textures'}:assets/textures",
         "--hidden-import",
         "mangacrisp_app.library",

@@ -1,0 +1,18 @@
+{
+  "name": "Midnight",
+  "tokens": {
+    "void": "#0B0E18",
+    "mid": "#121726",
+    "royal": "#1D2740",
+    "violet": "#7C8DBF",
+    "gold": "#B9C7E8",
+    "text": "#E9EEF8",
+    "text-secondary": "#9AA7BE",
+    "surface": "#121726",
+    "border": "#33405C",
+    "accent": "#7C8DBF",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

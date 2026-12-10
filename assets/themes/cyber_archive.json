@@ -1,0 +1,18 @@
+{
+  "name": "Cyber Archive",
+  "tokens": {
+    "void": "#0C141B",
+    "mid": "#12202A",
+    "royal": "#1B3442",
+    "violet": "#6FB7D9",
+    "gold": "#9FE3E8",
+    "text": "#E8F6F9",
+    "text-secondary": "#96AEB9",
+    "surface": "#12202A",
+    "border": "#2F5A6B",
+    "accent": "#6FB7D9",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

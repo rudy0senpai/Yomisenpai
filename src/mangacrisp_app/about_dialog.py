@@ -5,6 +5,7 @@ import importlib.metadata
 from typing import Any
 
 from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME
+from mangacrisp_app.preferences import default_preferences
 from mangacrisp_app.resources import app_icon
 
 try:
@@ -77,6 +78,10 @@ class AboutDialog(QDialog):
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok, parent=self)
         buttons.accepted.connect(self.accept)
         layout.addWidget(buttons)
+
+        from mangacrisp_app.theme import apply_dialog_theme
+
+        apply_dialog_theme(self, default_preferences())
 
     def show_credits(self) -> None:
         from mangacrisp_app.credits_dialog import CreditsDialog

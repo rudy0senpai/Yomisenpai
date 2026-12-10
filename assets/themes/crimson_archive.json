@@ -1,0 +1,18 @@
+{
+  "name": "Crimson Archive",
+  "tokens": {
+    "void": "#1B1114",
+    "mid": "#2A1A1E",
+    "royal": "#4A242B",
+    "violet": "#C97B6A",
+    "gold": "#E0A57A",
+    "text": "#F6E9E4",
+    "text-secondary": "#BDADAA",
+    "surface": "#2A1A1E",
+    "border": "#6D444B",
+    "accent": "#C97B6A",
+    "glass_opacity": 0.62,
+    "blur": 14,
+    "background_dim": 0.55
+  }
+}

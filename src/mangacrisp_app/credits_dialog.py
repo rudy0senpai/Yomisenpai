@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from mangacrisp_app.branding import PROJECT_URL
+from mangacrisp_app.preferences import default_preferences
 
 
 UPSTREAM_CREDITS = (
@@ -197,3 +198,7 @@ class CreditsDialog(QDialog):
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok, parent=self)
         buttons.accepted.connect(self.accept)
         layout.addWidget(buttons)
+
+        from mangacrisp_app.theme import apply_dialog_theme
+
+        apply_dialog_theme(self, default_preferences())
