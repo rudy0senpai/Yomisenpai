@@ -36,6 +36,13 @@ def test_diagnostics_reports_yomisenpai_metadata() -> None:
     assert app_version() == importlib.metadata.version("yomisenpai")
 
 
+def test_diagnostics_include_app_identity(tmp_path: Path) -> None:
+    text = diagnostics_text(book_count=0, cache_dir=tmp_path)
+    assert "app_name: Yomisenpai" in text
+    assert "app_identifier: io.github.rudy0senpai.yomisenpai" in text
+    assert f"app_version: {importlib.metadata.version('yomisenpai')}" in text
+
+
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux reports the system Vulkan loader")
 def test_linux_diagnostics_report_vulkan_loader(tmp_path: Path) -> None:
     with patch("mangacrisp_app.diagnostics.ctypes.util.find_library", return_value=None):
