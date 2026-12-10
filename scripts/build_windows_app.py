@@ -18,10 +18,10 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 ENTRYPOINT = ROOT_DIR / "src" / "mangacrisp_app" / "main.py"
 APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 BUILD_DIR = ROOT_DIR / "build" / "windows"
-APP_ICON = BUILD_DIR / "MangaCrisp.ico"
+APP_ICON = BUILD_DIR / "Yomisenpai.ico"
 LICENSES_DIR = BUILD_DIR / "licenses"
-DIST_APP = ROOT_DIR / "dist" / "MangaCrisp"
-DIST_EXE = DIST_APP / "MangaCrisp.exe"
+DIST_APP = ROOT_DIR / "dist" / "Yomisenpai"
+DIST_EXE = DIST_APP / "Yomisenpai.exe"
 RUNTIME_DISTRIBUTIONS = (
     "PyInstaller",
     "setuptools",
@@ -42,6 +42,23 @@ RUNTIME_DISTRIBUTIONS = (
     "rarfile",
     "pypdfium2",
 )
+
+
+def resolve_git() -> str:
+    """Return the git executable, preferring PATH, GIT_EXE, then Git installs."""
+    found = shutil.which("git")
+    if found:
+        return found
+    git_exe = os.environ.get("GIT_EXE")
+    if git_exe:
+        return git_exe
+    for candidate in (
+        r"C:\Program Files\Git\bin\git.exe",
+        r"C:\Program Files\Git\cmd\git.exe",
+    ):
+        if Path(candidate).is_file():
+            return candidate
+    raise RuntimeError("git executable not found; install Git or set GIT_EXE")
 
 
 def build_app_icon() -> Path:
@@ -102,18 +119,28 @@ def copy_python_license(destination: Path) -> Path:
 def write_qt_source_notice(destination: Path) -> None:
     pyside_version = importlib.metadata.version("PySide6")
     (destination / "Qt-PySide6-source-and-relinking.txt").write_text(
-        "MangaCrisp uses PySide6 and Qt under the LGPL v3 option.\n\n"
+        "Yomisenpai uses PySide6 and Qt under the LGPL v3 option.\n\n"
         f"Bundled PySide6 version: {pyside_version}\n"
         f"PySide6 source: https://github.com/qtproject/pyside-pyside-setup/tree/v{pyside_version}\n"
         f"Qt source: https://github.com/qt/qtbase/tree/v{pyside_version}\n"
-        "MangaCrisp application source: https://github.com/jydie5/MangaCrisp\n\n"
+        "Upstream application source (license provenance): https://github.com/jydie5/MangaCrisp\n\n"
         "The dynamically linked Qt libraries are stored under:\n"
-        "MangaCrisp/_internal/PySide6/Qt/\n\n"
+        "Yomisenpai/_internal/PySide6/Qt/\n\n"
         "Compatible Qt/PySide6 DLLs may be replaced for relinking. If a future "
         "release is code-signed, replacing DLLs invalidates that signature.\n",
         encoding="utf-8",
     )
 
+
+
+def copy_asset_credits(licenses_dir: Path) -> None:
+    for source, name in (
+        (ROOT_DIR / "demo" / "ATTRIBUTION.md", "DEMO_ATTRIBUTION.md"),
+        (ROOT_DIR / "docs" / "audit" / "ASSET_LICENSE_EVIDENCE.md", "ASSET_LICENSE_EVIDENCE.md"),
+        (ROOT_DIR / "ASSET_PROVENANCE.md", "ASSET_PROVENANCE.md"),
+    ):
+        if source.is_file():
+            shutil.copy2(source, licenses_dir / name)
 
 def prepare_license_files(
     archive_tool_dir: Path | None,
@@ -121,12 +148,13 @@ def prepare_license_files(
 ) -> Path:
     shutil.rmtree(LICENSES_DIR, ignore_errors=True)
     LICENSES_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT_DIR / "LICENSE", LICENSES_DIR / "MangaCrisp-MIT.txt")
+    shutil.copy2(ROOT_DIR / "LICENSE", LICENSES_DIR / "LICENSE-MangaCrisp.txt")
     shutil.copy2(
         ROOT_DIR / "THIRD_PARTY_NOTICES.md",
         LICENSES_DIR / "THIRD_PARTY_NOTICES.md",
     )
     copy_distribution_licenses(LICENSES_DIR)
+    copy_asset_credits(LICENSES_DIR)
     copy_python_license(LICENSES_DIR)
     write_qt_source_notice(LICENSES_DIR)
     if archive_tool_dir is not None:
@@ -160,7 +188,7 @@ def prepare_license_files(
     )
 
     (LICENSES_DIR / "README.txt").write_text(
-        "MangaCrisp third-party notices for the Windows one-folder build.\n\n"
+        "Yomisenpai third-party notices for the Windows one-folder build.\n\n"
         "Keep every file in this directory with redistributed builds.\n"
         f"{archive_summary}{engine_summary}",
         encoding="utf-8",
@@ -193,7 +221,7 @@ def copy_public_files(
 
 
 def smoke_test(executable: Path) -> None:
-    with TemporaryDirectory(prefix="mangacrisp-windows-build-") as temporary:
+    with TemporaryDirectory(prefix="yomisenpai-windows-build-") as temporary:
         temporary_path = Path(temporary)
         environment = os.environ.copy()
         environment.update(
@@ -239,7 +267,7 @@ def pyinstaller_environment() -> dict[str, str]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build the Windows x64 MangaCrisp one-folder application."
+        description="Build the Windows x64 Yomisenpai one-folder application."
     )
     parser.add_argument(
         "--skip-smoke-test",
@@ -271,7 +299,7 @@ def main() -> None:
     shutil.rmtree(BUILD_DIR / "pyinstaller", ignore_errors=True)
     shutil.rmtree(LICENSES_DIR, ignore_errors=True)
     APP_ICON.unlink(missing_ok=True)
-    (BUILD_DIR / "MangaCrisp.spec").unlink(missing_ok=True)
+    (BUILD_DIR / "Yomisenpai.spec").unlink(missing_ok=True)
     shutil.rmtree(DIST_APP, ignore_errors=True)
     app_icon = build_app_icon()
     archive_tool_dir = (
@@ -291,7 +319,7 @@ def main() -> None:
         "--onedir",
         "--noupx",
         "--name",
-        "MangaCrisp",
+        "Yomisenpai",
         "--icon",
         str(app_icon),
         "--paths",
