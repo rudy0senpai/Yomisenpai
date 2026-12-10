@@ -5,7 +5,7 @@ import importlib.metadata
 from typing import Any
 
 from mangacrisp_app.branding import APP_BUNDLE_IDENTIFIER, APP_NAME
-from mangacrisp_app.preferences import default_preferences
+from mangacrisp_app.preferences import default_preferences, normalize_preferences
 from mangacrisp_app.resources import app_icon
 
 try:
@@ -32,8 +32,13 @@ def app_version() -> str:
 
 
 class AboutDialog(QDialog):
-    def __init__(self, parent: Any | None = None) -> None:
+    def __init__(
+        self,
+        parent: Any | None = None,
+        preferences: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(parent)
+        self.preferences = normalize_preferences(preferences or default_preferences())
         self.setWindowTitle(f"About {APP_NAME}")
         self.setMinimumWidth(420)
         layout = QVBoxLayout(self)
@@ -81,9 +86,9 @@ class AboutDialog(QDialog):
 
         from mangacrisp_app.theme import apply_dialog_theme
 
-        apply_dialog_theme(self, default_preferences())
+        apply_dialog_theme(self, self.preferences)
 
     def show_credits(self) -> None:
         from mangacrisp_app.credits_dialog import CreditsDialog
 
-        CreditsDialog(self).exec()
+        CreditsDialog(self, self.preferences).exec()

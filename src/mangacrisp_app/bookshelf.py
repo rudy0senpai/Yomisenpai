@@ -669,7 +669,7 @@ class BookshelfWindow(QMainWindow):
         settings_action.triggered.connect(self.open_settings)
         more_menu.addAction(settings_action)
         credits_action = QAction("Credits & Licenses", more_menu)
-        credits_action.triggered.connect(lambda: CreditsDialog(self).exec())
+        credits_action.triggered.connect(lambda: CreditsDialog(self, self.preferences).exec())
         more_menu.addAction(credits_action)
         about_action = QAction("About", more_menu)
         about_action.triggered.connect(self.show_about)
@@ -1717,7 +1717,7 @@ class BookshelfWindow(QMainWindow):
         )
 
     def show_about(self) -> None:
-        AboutDialog(self).exec()
+        AboutDialog(self, self.preferences).exec()
 
     def closeEvent(self, event) -> None:
         if self.active_reader is not None:

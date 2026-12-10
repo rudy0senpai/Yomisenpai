@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (
 )
 
 from mangacrisp_app.branding import PROJECT_URL
-from mangacrisp_app.preferences import default_preferences
+from mangacrisp_app.preferences import default_preferences, normalize_preferences
 
 
 UPSTREAM_CREDITS = (
@@ -118,8 +118,13 @@ def _show_files(parent: QDialog, title: str, filenames: Iterable[str]) -> None:
 
 
 class CreditsDialog(QDialog):
-    def __init__(self, parent: QDialog | None = None) -> None:
+    def __init__(
+        self,
+        parent: QDialog | None = None,
+        preferences: dict[str, Any] | None = None,
+    ) -> None:
         super().__init__(parent)
+        self.preferences = normalize_preferences(preferences or default_preferences())
         self.setWindowTitle("Credits & Licenses")
         self.setMinimumSize(760, 680)
         layout = QVBoxLayout(self)
@@ -201,4 +206,4 @@ class CreditsDialog(QDialog):
 
         from mangacrisp_app.theme import apply_dialog_theme
 
-        apply_dialog_theme(self, default_preferences())
+        apply_dialog_theme(self, self.preferences)
