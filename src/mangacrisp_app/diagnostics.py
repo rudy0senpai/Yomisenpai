@@ -31,7 +31,7 @@ def module_version(module_name: str, attribute: str = "__version__") -> str:
 
 
 def app_version() -> str:
-    version = package_version("mangacrisp")
+    version = package_version("yomisenpai")
     if version != "not installed":
         return version
     if not getattr(sys, "frozen", False):

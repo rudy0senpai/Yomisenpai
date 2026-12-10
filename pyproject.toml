@@ -1,6 +1,6 @@
 [project]
-name = "mangacrisp"
-version = "0.7.1b0"
+name = "yomisenpai"
+version = "0.1.0.dev0"
 description = "AI-enhanced manga and comic viewer for macOS, Windows, and Linux"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-mangacrisp = "mangacrisp_app.main:main"
+yomisenpai = "mangacrisp_app.main:main"
 
 [project.optional-dependencies]
 gui = [

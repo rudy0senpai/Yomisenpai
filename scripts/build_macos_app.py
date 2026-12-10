@@ -18,7 +18,7 @@ APP_ICON_SOURCE = ROOT_DIR / "assets" / "branding" / "ICON.png"
 APP_ICON = ROOT_DIR / "build" / "Yomisenpai.icns"
 BUNDLE_IDENTIFIER = "io.github.rudy0senpai.yomisenpai"
 ADHOC_DESIGNATED_REQUIREMENT = f'=designated => identifier "{BUNDLE_IDENTIFIER}"'
-APP_VERSION = "0.7.1"
+APP_VERSION = importlib.metadata.version("yomisenpai")
 LICENSES_DIR = ROOT_DIR / "build" / "licenses"
 RUNTIME_DISTRIBUTIONS = (
     "PyInstaller",

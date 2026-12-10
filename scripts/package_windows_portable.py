@@ -104,7 +104,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--version",
-        default=importlib.metadata.version("mangacrisp"),
+        default=importlib.metadata.version("yomisenpai"),
     )
     parser.add_argument("--skip-build", action="store_true")
     development = parser.add_mutually_exclusive_group()

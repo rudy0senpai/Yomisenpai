@@ -14,7 +14,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = (
     ROOT_DIR
     / "dist"
-    / f"Yomisenpai-{importlib.metadata.version('mangacrisp')}-windows-x64-portable-baseline.zip"
+    / f"Yomisenpai-{importlib.metadata.version('yomisenpai')}-windows-x64-portable-baseline.zip"
 )
 REMOVED_ENVIRONMENT_KEYS = {
     "CONDA_PREFIX",

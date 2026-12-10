@@ -228,6 +228,11 @@ def write_windows_version_file(version: str) -> Path:
         raise ValueError(f"unsupported app version for version resource: {version!r}")
     file_version = tuple(int(part) for part in match.groups()) + (0,)
     numeric_version = ".".join(str(part) for part in file_version[:3])
+    display_version = (
+        version
+        if re.fullmatch(r"\d+\.\d+\.\d+(?:[.-][0-9A-Za-z]+)?", version)
+        else numeric_version
+    )
     path = BUILD_DIR / "Yomisenpai.version.txt"
     path.write_text(
         "VSVersionInfo(\n"
@@ -250,7 +255,7 @@ def write_windows_version_file(version: str) -> Path:
         "        StringStruct('InternalName', 'Yomisenpai'),\n"
         "        StringStruct('OriginalFilename', 'Yomisenpai.exe'),\n"
         "        StringStruct('ProductName', 'Yomisenpai'),\n"
-        f"        StringStruct('ProductVersion', '{numeric_version}.0'),\n"
+        f"        StringStruct('ProductVersion', '{display_version}'),\n"
         "        StringStruct('LegalCopyright', 'Copyright (c) 2026 Yomisenpai contributors'),\n"
         "      ])\n"
         "    ]),\n"
@@ -260,6 +265,22 @@ def write_windows_version_file(version: str) -> Path:
         encoding="utf-8",
     )
     return path
+
+
+def yomisenpai_metadata_payload(version: str) -> Path:
+    """Copy distribution metadata without local editable-install paths."""
+    source = (
+        Path(importlib.metadata.distribution("yomisenpai").locate_file(""))
+        / f"yomisenpai-{version}.dist-info"
+    )
+    destination = BUILD_DIR / "yomisenpai-dist-info"
+    shutil.rmtree(destination, ignore_errors=True)
+    shutil.copytree(
+        source,
+        destination,
+        ignore=shutil.ignore_patterns("direct_url.json", "RECORD"),
+    )
+    return destination
 
 
 def smoke_test(executable: Path) -> None:
@@ -344,9 +365,9 @@ def main() -> None:
     (BUILD_DIR / "Yomisenpai.spec").unlink(missing_ok=True)
     shutil.rmtree(DIST_APP, ignore_errors=True)
     app_icon = build_app_icon()
-    version_file = write_windows_version_file(
-        importlib.metadata.version("mangacrisp")
-    )
+    yomisenpai_version = importlib.metadata.version("yomisenpai")
+    yomisenpai_metadata = yomisenpai_metadata_payload(yomisenpai_version)
+    version_file = write_windows_version_file(yomisenpai_version)
     archive_tool_dir = (
         None
         if args.without_archive_tool
@@ -393,6 +414,8 @@ def main() -> None:
         f"{ROOT_DIR / 'assets/themes'};assets/themes",
         "--add-data",
         f"{ROOT_DIR / 'assets/textures'};assets/textures",
+        "--add-data",
+        f"{yomisenpai_metadata};yomisenpai-{yomisenpai_version}.dist-info",
         "--hidden-import",
         "mangacrisp_app.library",
         "--hidden-import",
@@ -408,6 +431,10 @@ def main() -> None:
     subprocess.run(command, cwd=ROOT_DIR, env=pyinstaller_environment(), check=True)
     if not DIST_EXE.is_file():
         raise SystemExit(f"build did not create {DIST_EXE}")
+    # PyInstaller copies installed distribution metadata. Remove the old
+    # mangacrisp metadata so the package ships only the yomisenpai identity.
+    for stale in (DIST_APP / "_internal").glob("mangacrisp-*.dist-info"):
+        shutil.rmtree(stale)
     copy_public_files(licenses_dir, archive_tool_dir, engine_dir)
     if not args.skip_smoke_test:
         smoke_test(DIST_EXE)

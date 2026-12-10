@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 APP_PATH = ROOT_DIR / "dist" / "Yomisenpai.app"
 AUDIT_PATH = ROOT_DIR / "dist" / "distribution-audit.json"
-DEFAULT_VERSION = "0.7.1-beta"
+DEFAULT_VERSION = importlib.metadata.version("yomisenpai")
 FORBIDDEN_ARCHIVE_TERMS = (
     "sample/",
     "test/",

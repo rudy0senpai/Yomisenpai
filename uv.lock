@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -350,64 +350,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/10/2f/97589876ea9674879
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c7/d1/a9f36f8ecdf0fb7c9b1e78c8d7af12b8c8754e74851ac7b94a8305540fc7/macholib-1.16.4-py2.py3-none-any.whl", hash = "sha256:da1a3fa8266e30f0ce7e97c6a54eefaae8edd1e5f86f3eb8b95457cae90265ea", size = 38117, upload-time = "2025-11-22T08:28:36.939Z" },
 ]
-
-[[package]]
-name = "mangacrisp"
-version = "0.7.1b0"
-source = { editable = "." }
-dependencies = [
-    { name = "jeepney", marker = "sys_platform == 'linux'" },
-    { name = "pillow" },
-    { name = "py7zr" },
-    { name = "pypdfium2" },
-    { name = "rarfile" },
-]
-
-[package.optional-dependencies]
-app = [
-    { name = "pyinstaller" },
-    { name = "pyside6" },
-]
-dev = [
-    { name = "cmake" },
-    { name = "ninja" },
-    { name = "numpy" },
-    { name = "opencv-python-headless" },
-    { name = "pefile" },
-    { name = "pyside6" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-gui = [
-    { name = "pyside6" },
-]
-opencv = [
-    { name = "numpy" },
-    { name = "opencv-python-headless" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "cmake", marker = "extra == 'dev'", specifier = "==4.4.0" },
-    { name = "jeepney", marker = "sys_platform == 'linux'", specifier = ">=0.9" },
-    { name = "ninja", marker = "extra == 'dev'", specifier = "==1.13.0" },
-    { name = "numpy", marker = "extra == 'dev'", specifier = ">=1.26" },
-    { name = "numpy", marker = "extra == 'opencv'", specifier = ">=1.26" },
-    { name = "opencv-python-headless", marker = "extra == 'dev'", specifier = ">=4.9" },
-    { name = "opencv-python-headless", marker = "extra == 'opencv'", specifier = ">=4.9" },
-    { name = "pefile", marker = "extra == 'dev'", specifier = ">=2023.2.7" },
-    { name = "pillow", specifier = ">=10" },
-    { name = "py7zr", specifier = ">=0.22" },
-    { name = "pyinstaller", marker = "extra == 'app'", specifier = ">=6.10" },
-    { name = "pypdfium2", specifier = ">=5,<6" },
-    { name = "pyside6", marker = "extra == 'app'", specifier = ">=6.7" },
-    { name = "pyside6", marker = "extra == 'dev'", specifier = ">=6.7" },
-    { name = "pyside6", marker = "extra == 'gui'", specifier = ">=6.7" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
-    { name = "rarfile", specifier = ">=4.2" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.0" },
-]
-provides-extras = ["gui", "opencv", "dev", "app"]
 
 [[package]]
 name = "multivolumefile"
@@ -1069,3 +1011,61 @@ sdist = { url = "https://files.pythonhosted.org/packages/1c/dc/0aff23d6036a4d3bf
 wheels = [
     { url = "https://files.pythonhosted.org/packages/24/99/4772b8e00a136f3e01236de33b0efda31ee7077203ba5967fcc76da94d65/texttable-1.7.0-py2.py3-none-any.whl", hash = "sha256:72227d592c82b3d7f672731ae73e4d1f88cd8e2ef5b075a7a7f01a23a3743917", size = 10768, upload-time = "2023-10-03T09:48:10.434Z" },
 ]
+
+[[package]]
+name = "yomisenpai"
+version = "0.1.0.dev0"
+source = { editable = "." }
+dependencies = [
+    { name = "jeepney", marker = "sys_platform == 'linux'" },
+    { name = "pillow" },
+    { name = "py7zr" },
+    { name = "pypdfium2" },
+    { name = "rarfile" },
+]
+
+[package.optional-dependencies]
+app = [
+    { name = "pyinstaller" },
+    { name = "pyside6" },
+]
+dev = [
+    { name = "cmake" },
+    { name = "ninja" },
+    { name = "numpy" },
+    { name = "opencv-python-headless" },
+    { name = "pefile" },
+    { name = "pyside6" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+gui = [
+    { name = "pyside6" },
+]
+opencv = [
+    { name = "numpy" },
+    { name = "opencv-python-headless" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cmake", marker = "extra == 'dev'", specifier = "==4.4.0" },
+    { name = "jeepney", marker = "sys_platform == 'linux'", specifier = ">=0.9" },
+    { name = "ninja", marker = "extra == 'dev'", specifier = "==1.13.0" },
+    { name = "numpy", marker = "extra == 'dev'", specifier = ">=1.26" },
+    { name = "numpy", marker = "extra == 'opencv'", specifier = ">=1.26" },
+    { name = "opencv-python-headless", marker = "extra == 'dev'", specifier = ">=4.9" },
+    { name = "opencv-python-headless", marker = "extra == 'opencv'", specifier = ">=4.9" },
+    { name = "pefile", marker = "extra == 'dev'", specifier = ">=2023.2.7" },
+    { name = "pillow", specifier = ">=10" },
+    { name = "py7zr", specifier = ">=0.22" },
+    { name = "pyinstaller", marker = "extra == 'app'", specifier = ">=6.10" },
+    { name = "pypdfium2", specifier = ">=5,<6" },
+    { name = "pyside6", marker = "extra == 'app'", specifier = ">=6.7" },
+    { name = "pyside6", marker = "extra == 'dev'", specifier = ">=6.7" },
+    { name = "pyside6", marker = "extra == 'gui'", specifier = ">=6.7" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
+    { name = "rarfile", specifier = ">=4.2" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.0" },
+]
+provides-extras = ["gui", "opencv", "dev", "app"]

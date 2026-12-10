@@ -1,3 +1,4 @@
+import importlib.metadata
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -29,6 +30,10 @@ def test_diagnostics_omit_cache_path_and_user_content(tmp_path: Path) -> None:
     assert app_version() != "not installed"
     assert module_version("PIL") != "not installed"
     assert module_version("pypdfium2", "PYPDFIUM_INFO") != "not installed"
+
+
+def test_diagnostics_reports_yomisenpai_metadata() -> None:
+    assert app_version() == importlib.metadata.version("yomisenpai")
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux reports the system Vulkan loader")

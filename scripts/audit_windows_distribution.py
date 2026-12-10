@@ -431,6 +431,9 @@ def main() -> None:
     forbidden_executables = sorted(
         str(path) for path in files if path.name.lower() in FORBIDDEN_EXECUTABLES
     )
+    metadata_names = {
+        path.name.lower() for path in files if path.name.lower().endswith(".dist-info")
+    }
     engine = engine_distribution_audit()
     engine_hash = engine["sha256"] if isinstance(engine["sha256"], str) else None
     executable_hash = sha256_file(APP_EXE)
@@ -462,6 +465,10 @@ def main() -> None:
         failures.append("forbidden development paths are present")
     if forbidden_executables:
         failures.append("end-user Python or uv executables are present")
+    if not any(name.startswith("yomisenpai-") for name in metadata_names):
+        failures.append("yomisenpai dist-info is missing")
+    if any(name.startswith("mangacrisp-") for name in metadata_names):
+        failures.append("legacy mangacrisp dist-info is present")
     if path_leaks:
         failures.append("local absolute paths leaked into text files")
     if smoke["returncode"] != 0:

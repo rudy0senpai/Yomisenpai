@@ -65,7 +65,7 @@ QT_LICENSE_SHA256 = "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b44
 
 
 def project_version() -> str:
-    return importlib.metadata.version("mangacrisp")
+    return importlib.metadata.version("yomisenpai")
 
 
 def archive_path() -> Path:
