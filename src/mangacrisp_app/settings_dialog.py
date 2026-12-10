@@ -215,16 +215,6 @@ class SettingsDialog(QDialog):
         glass_row.addWidget(self.glass_slider_label)
         layout.addLayout(glass_row)
 
-        self.blur_slider = QSlider(Qt.Orientation.Horizontal, page)
-        self.blur_slider.setRange(0, 40)
-        self.blur_slider.setValue(int(float(self.preferences["appearance"]["blur"])))
-        self.blur_label = QLabel("", page)
-        blur_row = QHBoxLayout()
-        blur_row.addWidget(QLabel("Blur (px)", page))
-        blur_row.addWidget(self.blur_slider, 1)
-        blur_row.addWidget(self.blur_label)
-        layout.addLayout(blur_row)
-
         self.dim_slider = QSlider(Qt.Orientation.Horizontal, page)
         self.dim_slider.setRange(0, 80)
         self.dim_slider.setValue(
@@ -237,18 +227,6 @@ class SettingsDialog(QDialog):
         dim_row.addWidget(self.dim_label)
         layout.addLayout(dim_row)
 
-        self.animation_slider = QSlider(Qt.Orientation.Horizontal, page)
-        self.animation_slider.setRange(0, 100)
-        self.animation_slider.setValue(
-            int(round(float(self.preferences["appearance"]["animation_intensity"]) * 100))
-        )
-        self.animation_label = QLabel("", page)
-        animation_row = QHBoxLayout()
-        animation_row.addWidget(QLabel("Animation intensity (0 = off)", page))
-        animation_row.addWidget(self.animation_slider, 1)
-        animation_row.addWidget(self.animation_label)
-        layout.addLayout(animation_row)
-
         self.font_size_spin = QSpinBox(page)
         self.font_size_spin.setRange(12, 32)
         self.font_size_spin.setValue(int(self.preferences["appearance"]["reading_font_size"]))
@@ -258,9 +236,7 @@ class SettingsDialog(QDialog):
         layout.addLayout(font_row)
 
         self.glass_slider.valueChanged.connect(self._update_appearance_labels)
-        self.blur_slider.valueChanged.connect(self._update_appearance_labels)
         self.dim_slider.valueChanged.connect(self._update_appearance_labels)
-        self.animation_slider.valueChanged.connect(self._update_appearance_labels)
         self.font_size_spin.valueChanged.connect(self._update_appearance_labels)
         self._update_appearance_labels()
         self._update_accent_button()
@@ -281,10 +257,6 @@ class SettingsDialog(QDialog):
         self.textures_enabled = QCheckBox("Use ambient textures (optional)", page)
         self.textures_enabled.setChecked(bool(self.preferences["textures"]["enabled"]))
         layout.addWidget(self.textures_enabled)
-
-        self.reduce_motion = QCheckBox("Reduce motion", page)
-        self.reduce_motion.setChecked(bool(self.preferences["motion"]["reduce_motion"]))
-        layout.addWidget(self.reduce_motion)
 
         self.visual_effects = QCheckBox("Visual effects", page)
         self.visual_effects.setChecked(bool(self.preferences["motion"]["visual_effects"]))
@@ -325,12 +297,7 @@ class SettingsDialog(QDialog):
 
     def _update_appearance_labels(self) -> None:
         self.glass_slider_label.setText(f"{self.glass_slider.value()}%")
-        self.blur_label.setText(f"{self.blur_slider.value()} px")
         self.dim_label.setText(f"{self.dim_slider.value()}%")
-        if self.animation_slider.value() == 0:
-            self.animation_label.setText("0% (off)")
-        else:
-            self.animation_label.setText(f"{self.animation_slider.value()}%")
         self.font_size_spin.setToolTip(f"{self.font_size_spin.value()} pt")
 
     def _import_theme(self) -> None:
@@ -403,14 +370,18 @@ class SettingsDialog(QDialog):
         preferences["ambience"]["volume"] = self.ambience_volume.value()
         preferences["ambience"]["muted"] = self.ambience_muted.isChecked()
         preferences["textures"]["enabled"] = self.textures_enabled.isChecked()
-        preferences["motion"]["reduce_motion"] = self.reduce_motion.isChecked()
         preferences["motion"]["visual_effects"] = self.visual_effects.isChecked()
         appearance = preferences["appearance"]
         appearance["accent"] = self.accent_hex
         appearance["glass_opacity"] = self.glass_slider.value() / 100
-        appearance["blur"] = float(self.blur_slider.value())
+        # Blur and animation are retained in the schema but are not exposed as
+        # controls: Qt Widgets has no cheap backdrop blur, and this shell has no
+        # animation system to drive. Preserve the owner's stored values.
+        appearance["blur"] = float(self.preferences["appearance"]["blur"])
+        appearance["animation_intensity"] = float(
+            self.preferences["appearance"]["animation_intensity"]
+        )
         appearance["background_dim"] = self.dim_slider.value() / 100
-        appearance["animation_intensity"] = self.animation_slider.value() / 100
         appearance["reading_font_size"] = self.font_size_spin.value()
         return normalize_preferences(preferences)
 

@@ -218,7 +218,6 @@ def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
     dialog.ambience_volume.setValue(60)
     dialog.ambience_muted.setChecked(True)
     dialog.textures_enabled.setChecked(True)
-    dialog.reduce_motion.setChecked(True)
     dialog.sound_enabled.setChecked(False)
     dialog.sound_volume.setValue(42)
     dialog.category_boxes["click"].setChecked(False)
@@ -233,7 +232,7 @@ def test_settings_dialog_persists_and_applies(qapp, bookshelf) -> None:
     assert saved["sound"]["categories"]["click"] is False
     assert saved["ambience"] == {"enabled": True, "volume": 60, "muted": True}
     assert saved["textures"]["enabled"] is True
-    assert saved["motion"]["reduce_motion"] is True
+    assert saved["motion"]["reduce_motion"] is False
     assert window.preferences["theme"] == "Crimson Archive"
     assert window.texture_manager.texture_name() == "wood"
     assert "#C97B6A" in window.header.styleSheet()
@@ -259,6 +258,7 @@ def test_bookshelf_icon_and_default_theme(qapp, bookshelf) -> None:
     window._apply_preferences(preferences)
     assert window.preferences["theme"] == "Crimson Archive"
     assert window.texture_manager.texture_name() == "wood"
+    assert "wood_subtle.png" in window.bookshelf_page.styleSheet()
     assert "#C97B6A" in window.header.styleSheet()
 
 

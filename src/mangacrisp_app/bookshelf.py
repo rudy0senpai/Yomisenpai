@@ -1715,6 +1715,12 @@ class BookshelfWindow(QMainWindow):
             preferences,
             BOOKSHELF_STYLE_SHEET,
         )
+        if self.active_reader is not None:
+            self.texture_manager.apply_reader_theme(
+                self.active_reader,
+                preferences,
+                READER_STYLE_SHEET,
+            )
 
     def show_about(self) -> None:
         AboutDialog(self, self.preferences).exec()

@@ -23,6 +23,31 @@ def _clamp_number(value: Any, low: float, high: float, fallback: float) -> float
     return max(low, min(high, number))
 
 
+def _rgba(color: str, alpha: float) -> str:
+    value = color.lstrip("#")
+    if len(value) != 6:
+        return color
+    red, green, blue = (int(value[index:index + 2], 16) for index in (0, 2, 4))
+    return f"rgba({red}, {green}, {blue}, {alpha:.3f})"
+
+
+def _panel_color(
+    tokens: dict[str, str | float],
+    preferences: dict[str, Any],
+    key: str = "surface",
+) -> str:
+    """Use a translucent fill only when visual effects are enabled."""
+    motion = preferences.get("motion") or {}
+    if not bool(motion.get("visual_effects", True)):
+        return str(tokens[key])
+    alpha = _clamp_number(tokens.get("glass_opacity", 0.62), 0.0, 1.0, 0.62)
+    return _rgba(str(tokens[key]), alpha)
+
+
+def _dim_alpha(tokens: dict[str, str | float]) -> float:
+    return _clamp_number(tokens.get("background_dim", 0.0), 0.0, 0.8, 0.0)
+
+
 def _theme(preferences: dict[str, Any]) -> theme_engine.Theme:
     return theme_engine.resolve_theme(
         str(preferences.get("theme", DEFAULT_THEME)),
@@ -54,7 +79,10 @@ def _tokens(preferences: dict[str, Any]) -> dict[str, str | float]:
     return tokens
 
 
-def _bookshelf_overlay(tokens: dict[str, str | float]) -> str:
+def _bookshelf_overlay(
+    tokens: dict[str, str | float],
+    preferences: dict[str, Any],
+) -> str:
     void = str(tokens["void"])
     mid = str(tokens["mid"])
     royal = str(tokens["royal"])
@@ -62,11 +90,12 @@ def _bookshelf_overlay(tokens: dict[str, str | float]) -> str:
     gold = str(tokens["gold"])
     text = str(tokens["text"])
     secondary = str(tokens["text-secondary"])
-    surface = str(tokens["surface"])
     border = str(tokens["border"])
     accent = str(tokens["accent"])
+    card_background = _panel_color(tokens, preferences, "surface")
+    dim = _dim_alpha(tokens)
     return f"""
-QWidget#bookshelfRoot {{ background-color: {void}; color: {text}; }}
+QWidget#bookshelfRoot {{ background-color: rgba(0, 0, 0, {dim:.3f}); color: {text}; }}
 QWidget#bookshelfRoot QLabel#headerTitle {{
     color: {accent};
     font-family: 'Cormorant Garamond', Georgia, serif;
@@ -79,7 +108,7 @@ QWidget#bookshelfRoot QWidget#librarySummaryCard,
 QWidget#bookshelfRoot QWidget#libraryInfoCard,
 QWidget#bookshelfRoot QWidget#discoveryBar,
 QWidget#bookshelfRoot QWidget#actionBar {{
-    background: {surface};
+    background: {card_background};
     border: 1px solid {border};
     border-radius: 14px;
 }}
@@ -112,7 +141,7 @@ QWidget#bookshelfRoot QListWidget#bookGrid {{
     border-radius: 14px;
 }}
 QWidget#bookshelfRoot QListWidget#bookGrid::item {{
-    background: {surface};
+    background: {card_background};
     border: 1px solid {border};
     border-radius: 12px;
     color: {text};
@@ -175,20 +204,28 @@ QWidget#bookshelfRoot QScrollBar::handle:vertical:hover {{ background: {accent};
 """
 
 
-def _reader_overlay(tokens: dict[str, str | float], font_size: float) -> str:
+def _reader_overlay(
+    tokens: dict[str, str | float],
+    font_size: float,
+    preferences: dict[str, Any],
+) -> str:
     void = str(tokens["void"])
     mid = str(tokens["mid"])
-    royal = str(tokens["royal"])
-    violet = str(tokens["violet"])
     text = str(tokens["text"])
     secondary = str(tokens["text-secondary"])
     border = str(tokens["border"])
     accent = str(tokens["accent"])
+    controls_background = _panel_color(tokens, preferences, "mid")
+    dim = _dim_alpha(tokens)
     return f"""
-QMainWindow {{ background: {void}; color: {text}; }}
+QMainWindow {{ background: rgba(0, 0, 0, {dim:.3f}); color: {text}; }}
 QMainWindow QWidget#controls {{
-    background: {mid};
+    background: {controls_background};
     border-left: 1px solid {border};
+}}
+QMainWindow QWidget#readingControlsOverlay {{
+    background: {controls_background};
+    border: 1px solid {border};
 }}
 QMainWindow QPushButton, QMainWindow QComboBox, QMainWindow QSpinBox {{
     background: {mid};
@@ -215,7 +252,6 @@ def _dialog_overlay(tokens: dict[str, str | float]) -> str:
     void = str(tokens["void"])
     mid = str(tokens["mid"])
     royal = str(tokens["royal"])
-    violet = str(tokens["violet"])
     text = str(tokens["text"])
     secondary = str(tokens["text-secondary"])
     border = str(tokens["border"])
@@ -263,7 +299,7 @@ def apply_bookshelf_theme(
     extra_rule: str | None = None,
 ) -> None:
     tokens = _tokens(preferences)
-    rules = [_bookshelf_overlay(tokens)]
+    rules = [_bookshelf_overlay(tokens, preferences)]
     if extra_rule:
         rules.append(extra_rule)
     root.setStyleSheet(base_stylesheet + "\n" + "\n".join(rules))
@@ -286,7 +322,7 @@ def apply_reader_theme(
         font_size = _clamp_number(
             appearance["reading_font_size"], 12.0, 32.0, font_size
         )
-    rules = [_reader_overlay(tokens, font_size)]
+    rules = [_reader_overlay(tokens, font_size, preferences)]
     if extra_rule:
         rules.append(extra_rule)
     window.setStyleSheet(base_stylesheet + "\n" + "\n".join(rules))
