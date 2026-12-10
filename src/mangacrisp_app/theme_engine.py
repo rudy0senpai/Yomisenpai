@@ -193,6 +193,23 @@ def resolve_theme(
     name: str,
     user_theme_dir: str | Path | None = None,
 ) -> Theme:
+    if name == "System":
+        # Qt 6 exposes the OS colour scheme through QStyleHints. Without a
+        # QApplication (for example in a pure unit test), fall back to the
+        # shipped System tokens rather than importing Qt at module load.
+        try:
+            from PySide6.QtCore import Qt
+            from PySide6.QtWidgets import QApplication
+
+            app = QApplication.instance()
+            if app is not None:
+                name = (
+                    "Dark"
+                    if app.styleHints().colorScheme() == Qt.ColorScheme.Dark
+                    else "Light"
+                )
+        except Exception:
+            pass
     if name in BUILTIN_THEMES:
         return load_builtin_theme(name)
     themes = _user_theme_map(user_theme_dir)
