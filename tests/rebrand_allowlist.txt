@@ -1,0 +1,14 @@
+# Credits/attribution entries only. Every line here must contain the upstream
+# product name and must be a credit, provenance, or bundled-license filename.
+PROJECT_URL = "https://github.com/jydie5/MangaCrisp"
+"Yomisenpai is built on MangaCrisp (MIT License)\n"
+"Copyright (c) 2026 MangaCrisp contributors"
+view_license = QPushButton("View LICENSE-MangaCrisp.txt", self)
+lambda: _show_files(self, "Upstream License", ("LICENSE-MangaCrisp.txt",))
+"Yomisenpai is built on MangaCrisp (MIT License)<br>"
+shutil.copy2(ROOT_DIR / "LICENSE", LICENSES_DIR / "LICENSE-MangaCrisp.txt")
+shutil.copy2(project_license, LICENSES_DIR / "LICENSE-MangaCrisp.txt")
+"licenses/LICENSE-MangaCrisp.txt",
+"has_project_license": any(path.endswith("LICENSE-MangaCrisp.txt") for path in license_files),
+"User-Agent": "Yomisenpai/0.5 (+https://github.com/jydie5/MangaCrisp)",
+"Upstream application source (license provenance): https://github.com/jydie5/MangaCrisp\n\n"
