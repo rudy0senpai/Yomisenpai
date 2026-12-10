@@ -138,3 +138,28 @@ If MangaCrisp is used as the reading/UI foundation, the SBOM should contain the 
 - Generic: `syft <image/directory> -o cyclonedx-json=sbom.json`, `cdxgen`, or `scancode` for license scanning; then review every copyleft/CC-BY entry.
 
 **This SBOM is a source/manifest inventory, not a legal clearance or a binary attestation.** Every commercial release should regenerate it from the actual packaged artifact and review all non-permissive entries.
+
+## 10. M1.6 Windows dist — binary SBOM (2026-12-10)
+
+Scope: the actual `dist/MangaCrisp/` one-folder build; 463 files, 231,370,265 bytes. The full per-file hashes are in `docs/testing/M1.6_windows_dist_manifest.csv`. `MangaCrisp.exe` is 6,096,490 bytes; `_internal` contains Python 3.13.17, PySide6 6.11.1, Real-CUGAN 20220728 plus 36 models, 7-Zip 26.02, and the engine licenses. The Vulkan loader is not bundled; `realcugan-ncnn-vulkan.exe` imports `vulkan-1.dll` from the GPU driver.
+
+| Component | Version | Distribution path | Key files | SHA-256 (key files) | License | Copyleft | Obligations / notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Yomisenpai app (MangaCrisp build) | 0.7.1b0 | `dist/MangaCrisp/MangaCrisp.exe` | `MangaCrisp.exe` | `b3adb14642d71b27098afd03dace9244c1104f68387c5bc86f71c1737a228549` | Owner decision TODO | TODO | Upstream MangaCrisp MIT; app license owner decision in `docs/PROJECT_STATUS.md` |
+| Real-CUGAN ncnn Vulkan | 20220728 | `dist/MangaCrisp/_internal/engines/realcugan-ncnn-vulkan/realcugan-ncnn-vulkan.exe` | engine executable | `58de999f0558c73573f7e6bfa68e947762be81cc248fc1e205096645d3cbe906` | MIT | No | Include MIT notice; engine imports `vulkan-1.dll` from the GPU driver |
+| Real-CUGAN models-se/pro/nose | 20220728 | `.../models-se`, `.../models-pro`, `.../models-nose` | 36 `.bin`/`.param` files | hashes in manifest | MIT | No | Include MIT notice; model files are from the official release |
+| 7-Zip | 26.02 x64 | `dist/MangaCrisp/tools/7zip/` | `7z.exe`, `7z.dll` | `83967f1b02b43c4efeda302795722c809e0e81b8307de73558d10484d5676a7d`, `69fd4df057985c40e510e2fac182881c7f85e90aa13ec703f763a8fdb2ce61f8` | LGPL-2.1+ / BSD-3 / unRAR restriction | Yes (LGPL) | Include `7-Zip-License.txt`, `7-Zip-readme.txt`, provenance; RAR/CBR fallback only |
+| Python | 3.13.17 | `dist/MangaCrisp/_internal/python313.dll` | Python runtime | `5531a925f23d2c7947a34e3c22b5215558ed17b4e4578bc30795e7b934495057` | PSF License | No | Include PSF license text |
+| PySide6 / Qt | 6.11.1 | `dist/MangaCrisp/_internal/PySide6/` | `Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll` | `65fe6224b6c47a15b058738031d31dce9928c4d7a58e1b8db6434f6f5cddd702`, `cd071161ad325ff2de92b0e33d71334ef20712544796949623ce92dfb3957e90`, `5a9f37dedd3dc5bcc1a4bb8ea919c49fc62df751a1450accc34379eb6710eab6` | LGPL-3.0 (or commercial) | Yes (LGPL) | Include commercial reference and source/relinking note; full LGPL-3.0 text is not separately in the top-level licenses folder — verify before distribution |
+| PyInstaller | 6.20.0 | embedded bootloader in app executable | bootloader | manifest covers any packaged PyInstaller files | GPL-2.0-or-later with Bootloader Exception | Yes (GPL with exception) | Include `Python-PyInstaller-6.20.0-COPYING.txt`; confirm the exception/notice |
+| py7zr | 1.1.0 | `dist/MangaCrisp/_internal/py7zr/` | py7zr package | hashes in manifest | LGPL-2.1-or-later | Yes (LGPL) | Include `Python-py7zr-1.1.0-LICENSE`; LGPL notices/source/offer |
+| libwebp | 20220728 | Real-CUGAN engine bundle | `libwebp` static library | hashes in manifest | BSD-3-Clause + patent | No | Include `libwebp-COPYING.txt` and `libwebp-PATENTS.txt` |
+| Vulkan loader | not bundled | GPU driver | `vulkan-1.dll` (system) | N/A | System driver license | N/A | Not bundled; engine imports it from the GPU driver; provenance records build-time-only Vulkan SDK |
+| Full manifest | 463 files | `docs/testing/M1.6_windows_dist_manifest.csv` | every file under `dist/` | per-file SHA-256 | per component | per component | Use as the complete binary inventory; this table is the key-component summary |
+
+**Binary SBOM notes**
+
+- The manifest is the complete binary inventory: 463 rows, 0 missing, with SHA-256 for every file.
+- Key flags remain: PyInstaller GPL-2.0 with the bootloader exception; Qt/PySide6 LGPL-3.0; 7-Zip LGPL-2.1+ / BSD-3 / unRAR; py7zr LGPL-2.1-or-later; libwebp BSD-3 plus patent notice; Yomisenpai app license owner decision TODO; Vulkan loader not bundled.
+- No AGPL or unclear license was found in the key components.
+- This binary SBOM is generated from the actual `dist/` artifact; it is not legal advice. The existing source/manifest disclaimer above remains in force.

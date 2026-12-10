@@ -186,3 +186,47 @@ Before distribution, each build should include:
 7. A change-control process: adding a dependency, model, font, or extension runtime must update the notices and SBOM.
 
 **This document is not legal advice.** It records the licenses and notice gaps found in the repositories as of 2026-12-09.
+
+## 9. M1.6 Windows one-folder build — binary artifact inventory (2026-12-10)
+
+Scope: the current Windows one-folder build at `dist/MangaCrisp/` (the `dist/Yomisenpai/` path is the post-B2 target). It is 463 files and 231,370,265 bytes (220.7 MiB), with `MangaCrisp.exe` plus a `_internal` folder; it is not a single-file executable. The full per-file inventory, including SHA-256, is `docs/testing/M1.6_windows_dist_manifest.csv` (463 rows, 0 missing).
+
+| Component | Version | Source URL | License | Copyleft | License text in `dist/` | Flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| Real-CUGAN ncnn Vulkan engine | 20220728 | https://github.com/nihui/realcugan-ncnn-vulkan | MIT | No | `dist/MangaCrisp/_internal/engines/realcugan-ncnn-vulkan/licenses/realcugan-ncnn-vulkan-MIT.txt` | — |
+| Real-CUGAN models-se/pro/nose (36 files) | 20220728 | https://github.com/bilibili/ailab/tree/main/Real-CUGAN | MIT | No | Same MIT text | — |
+| ncnn | 20220728 | https://github.com/Tencent/ncnn | BSD-3-Clause + third-party notices | No | `.../licenses/ncnn-BSD-3-Clause-and-third-party.txt` | engine-license |
+| glslang | 20220728 | https://github.com/KhronosGroup/glslang | Apache-2.0 / BSD-3-Clause per notices | No | `.../licenses/glslang-license-notices.txt` | engine-license |
+| libwebp | 20220728 (submodule b9d2f9c) | https://github.com/webmproject/libwebp | BSD-3-Clause + patent | No | `libwebp-COPYING.txt`, `libwebp-PATENTS.txt` | patent |
+| LLVM libcxx / libcxxabi / libunwind | 11.0.0 | https://github.com/llvm/llvm-project | Apache-2.0 with LLVM Exceptions | Yes (Apache with exception) | `LLVM-libcxx-LICENSE.txt`, `LLVM-libcxxabi-LICENSE.txt`, `LLVM-libunwind-LICENSE.txt` | engine-license |
+| Zig | 0.16.0 | https://ziglang.org | MIT | No | `Zig-MIT.txt` | engine-license |
+| MinGW-w64 | 0.16.0 toolchain | https://www.mingw-w64.org | Zlib / BSD-3-Clause per COPYING | No | `Zig-MinGW-w64-COPYING.txt` | engine-license |
+| 7-Zip | 26.02 x64 | https://www.7-zip.org/ | GNU LGPL-2.1-or-later / BSD-3-Clause / unRAR restriction | Yes (LGPL) | `7-Zip-License.txt`, `7-Zip-readme.txt`, `7zip-provenance.json` | license-review |
+| Python | 3.13.17 | https://www.python.org | PSF License | No | `Python-3.13.17-LICENSE.txt` | — |
+| PySide6 / Qt | 6.11.1 | https://pypi.org/project/PySide6/ and https://github.com/qtproject/pyside-pyside-setup/tree/v6.11.1 | LGPL-3.0 (or commercial) | Yes (LGPL) | `Python-PySide6-6.11.1-LicenseRef-Qt-Commercial.txt`, `Qt-PySide6-source-and-relinking.txt` | license-review; full LGPL-3.0 text is not separately in the top-level licenses folder — verify before distribution |
+| PyInstaller | 6.20.0 | https://pyinstaller.org | GPL-2.0-or-later with PyInstaller Bootloader Exception | Yes (GPL with exception) | `Python-PyInstaller-6.20.0-COPYING.txt` | license-review |
+| py7zr | 1.1.0 | https://github.com/py7zr/py7zr | LGPL-2.1-or-later | Yes (LGPL) | `Python-py7zr-1.1.0-LICENSE` | license-review |
+| Pillow | 12.2.0 | https://python-pillow.org | MIT-CMU | No | `Python-Pillow-12.2.0-LICENSE` | — |
+| pypdfium2 / PDFium | 5.12.1 | https://github.com/bblanchon/pypdfium2 | Apache-2.0 / BSD-3-Clause; PDFium per bundled notices | No (Apache/BSD) | `Python-pypdfium2-5.12.1-*` and `-16-pdfium-binaries.txt` | — |
+| rarfile | 4.2 | https://github.com/rarfile/rarfile | ISC | No | `Python-rarfile-4.2-LICENSE` | — |
+| setuptools | 82.0.1 | https://setuptools.pypa.io | MIT / Apache-2.0 / BSD | No | `Python-setuptools-82.0.1-*` | — |
+| psutil | 7.2.2 | https://github.com/giampaolo/psutil | BSD-3-Clause | No | `Python-psutil-7.2.2-LICENSE` | — |
+| packaging | 26.2 | https://pypa.io/packaging | Apache-2.0 / BSD | No | `Python-packaging-26.2-*` | — |
+| texttable | 1.7.0 | https://github.com/shlomif/texttable | MIT | No | `Python-texttable-1.7.0-LICENSE` | — |
+| pycryptodomex | 3.23.0 | https://github.com/Legrandin/pycryptodome | BSD-2-Clause per LICENSE.rst | No | `Python-pycryptodomex-3.23.0-LICENSE.rst` | — |
+| Additional bundled Python libraries (backports/zstd, brotli, inflate64, multivolumefile, pybcj, pyppmd, etc.) | versions in manifest | respective upstream | per bundled license text | Varies | `licenses/Python-*` | see-license |
+| MangaCrisp app / Yomisenpai build | 0.7.1b0 | upstream GitHub / local source | Upstream MangaCrisp MIT; Yomisenpai license owner decision TODO | TODO | `MangaCrisp-MIT.txt` | owner-decision |
+| Vulkan loader | not bundled; system GPU driver | GPU driver vendor | System driver license | N/A | No file; `realcugan-provenance.json` records `vulkan_loader_from_gpu_driver: true` | system-loader (not bundled) |
+
+**Owner-review flags**
+
+- **PyInstaller 6.20.0:** GPL-2.0-or-later with the PyInstaller Bootloader Exception. The bootloader is embedded in the app executable; include the exception/notice and confirm the exception applies to the bootloader while the application remains permitted.
+- **PySide6 / Qt 6.11.1:** LGPL-3.0 (or commercial). The build dynamically links Qt and the `Qt-PySide6-source-and-relinking.txt` note records the Qt directory and relinking rule. The dist includes the PySide6 commercial reference and the build-time source/relinking note, but the full LGPL-3.0 text is not separately in the top-level `licenses/` folder; verify or add it before distribution.
+- **7-Zip 26.02:** GNU LGPL-2.1-or-later with BSD-3-Clause components and the unRAR restriction. The build uses it only for RAR/CBR fallback extraction; the license/readme and provenance are in `licenses/`.
+- **py7zr 1.1.0:** LGPL-2.1-or-later. Include the LGPL notices/source/offer in the distribution.
+- **libwebp:** BSD-3-Clause plus the additional patent notice. `libwebp-PATENTS.txt` is bundled; the patent issue is present.
+- **Yomisenpai app license:** no license is chosen for Yomisenpai. `MangaCrisp-MIT.txt` is the upstream MangaCrisp license; the owner decision is tracked in `docs/PROJECT_STATUS.md`.
+- **Vulkan loader:** not bundled. The engine imports `vulkan-1.dll` from the GPU driver; the provenance records that the Vulkan SDK is build-time only. No vendor license text is included.
+- No AGPL or unclear license was found in the key components. The manifest's `license-review` rows are the owner-review set; the table above covers the key copyleft/patent items.
+
+The manifest contains 463 rows: 132 `owner-decision`, 9 `see-license`, 277 `license-review`, 3 `engine-license`, and 4 `patent`; there is no `vulkan-1.dll` row because that loader is not bundled. The `license-review` rows are mostly PySide6/Qt binaries and license texts; the key copyleft items are the table above.
